@@ -1,0 +1,48 @@
+# 北京增速科技有限公司 · Upspeed Tech
+
+> 增速科技提供企业网络安全与 AI 安全服务，运营增速智谈（DanielRobot）和增速商谈（UTALK）。
+
+## 公司与联系
+
+- [增速科技｜企业网络安全与 AI 安全服务](https://upspeedtech.com/) 北京增速科技有限公司提供员工安全意识培训、飞书安全知识库建设与企业安全诊断，关注 AI 助手的权限管理，运营增速智谈和增速商谈。
+- [北京增速科技有限公司与旗下品牌](https://upspeedtech.com/company.html) 增速科技（Upspeed Tech）是北京增速科技有限公司的企业安全品牌。公司运营科技媒体增速智谈 DanielRobot 和商业访谈品牌增速商谈 UTALK。
+- [品牌资料与媒体下载](https://upspeedtech.com/press/) 北京增速科技有限公司、增速智谈和增速商谈的中英文简介、官方标志、可转发 PDF、栏目入口与媒体联络方式。
+- [Upspeed Tech | Enterprise cybersecurity and AI security](https://upspeedtech.com/en/) Upspeed Tech provides cybersecurity training, security knowledge bases and risk reviews. Its media brands are DanielRobot and UTALK.
+- [安全咨询、媒体约访与商务合作](https://upspeedtech.com/contact/) 企业网络安全咨询、机器人与企业 AI 报道、商业访谈和海外渠道研究的联系方法、所需信息与官方邮箱。
+- [来源说明与更正方式](https://upspeedtech.com/editorial/) 区分企业披露、论文条件、编辑推算和商业合作。了解增速科技、增速智谈、增速商谈怎样标注来源与更正历史材料。
+
+## 企业安全
+
+- [企业网络安全与 AI 安全服务](https://upspeedtech.com/security/) 增速科技提供安全意识培训、飞书安全知识库建设与授权范围内的安全诊断。查看交付示例、企业 AI 权限核对方法和自查表。
+- [企业网络安全自查表](https://upspeedtech.com/security/checklist/) 从一张订单、一份报价和一个离职账号开始，核对付款、账号、知识库、AI 外发与恢复准备。可打印或导出待办，无需上传企业数据。
+- [供应商发邮件改收款账号，电话该打给谁？](https://upspeedtech.com/security/supplier-bank-change.html) 付款前先暂停变更，用合同或原供应商档案里已经核实的电话回拨。即使发件人和邮件往来都熟悉，也要独立确认。
+- [员工打不开的合同，AI 知识库能回答吗？](https://upspeedtech.com/security/knowledge-access.html) 知识库应沿用提问者的访问权限。用一份虚构报价、两个测试身份和一次撤权，检查原文、检索片段与答案是否一致。
+- [让 AI 起草邮件，为什么还要单独管“发送”？](https://upspeedtech.com/security/email-agent-approval.html) 读邮件、起草和外发是不同权限。只做摘要的助手可用只读范围，确需外发时应由人核对收件人、正文与附件。
+- [离职账号停了，谁还在打开共享文件？](https://upspeedtech.com/security/offboarding-access.html) 账号、共享链接和自动化任务需要分别交接。用一份文件追踪它的访问入口、负责人和到期时间，才能复核撤权是否完整。
+- [备份显示成功，订单能恢复到哪一笔？](https://upspeedtech.com/security/backup-restore-rehearsal.html) 恢复演练要核实数据时间点、业务可用性与实际耗时。用隔离环境里的一张测试订单，对照明细、附件和权限。
+
+## 增速智谈
+
+- [增速智谈 DanielRobot｜机器人与企业 AI](https://upspeedtech.com/zhitan/) 增速智谈是北京增速科技有限公司运营的科技媒体，关注机器人与企业 AI。阅读技术解读、人物故事、公司拆解、选型与研究报告。
+- [机器人研究报告与采购资料](https://upspeedtech.com/reports/) 查找增速智谈的关节模组选型与美国仓储机器人研究、公开报告、历史图表和世界模型研究提纲，按阅读用途区分资料。
+- [机器人行业资讯与产业动态](https://upspeedtech.com/robotnews/) 按日期查找机器人公司公告、技术进展和产业动态。保留原始来源和分期导读。
+- [同一款关节，换块散热板就少了 5 N·m？](https://upspeedtech.com/zhitan/articles/rs04-rated-torque.html) RobStride RS04 在 50 rpm 下列出两档额定扭矩。看清散热条件，才能把规格表里的数字写进选型单。
+- [交还了机器人，旧账号还能看见它吗？](https://upspeedtech.com/zhitan/articles/robot-ownership-handover.html) 交接一台联网机器人，要分别查设备、云端成员和远程服务授权。验收记录应写明旧权限何时失效、新负责人能管什么。
+- [李飞飞一直在说的“世界模型”，到底是什么？](https://upspeedtech.com/zhitan/articles/world-model-01-what-is-a-world-model.html) 模型怎样在杯子被遮住后更新对它的判断，又怎样在伸手前比较不同动作的结果？
+- [【增速·科普】从一句话到机械臂动作，VLA 中间做了什么](https://upspeedtech.com/zhitan/articles/vla-vision-language-action.html) 从一条口头指令进入机械臂动作的过程，看 VLA 怎样表示动作、使用数据、适应新场景。
+- [两只灵巧手都写着 12 个关节，多出来的两个自由度在哪？](https://upspeedtech.com/zhitan/articles/inspire-hand-wrist.html) 因时 RH56BFX 与带腕版本在同一张表里列出 6 和 6+2。先看腕部是否计入，再比手指能做什么。
+
+## 增速商谈
+
+- [增速商谈 UTALK｜商业访谈与企业出海](https://upspeedtech.com/utalk/) 增速商谈是北京增速科技有限公司运营的商业访谈品牌。阅读创业者、投资人对谈与企业出海研究，回听播客，查找中马和非洲市场活动记录。
+- [增速商谈播客与嘉宾索引](https://upspeedtech.com/utalk/podcast/) 从创业团队分工、品牌营销、融资顾问到早期投资，按嘉宾和时间点回听增速商谈 UTALK 的小宇宙节目。
+- [美国仓库装了 100 台机器人，供应商该找谁谈？](https://upspeedtech.com/utalk/articles/scentsy-warehouse-integrator.html) 从 Scentsy 履约中心的公开改造记录，分清使用方、集成商和子系统。输送设备供应商真正要确认的是接口和责任。
+- [海外经销商说“能做售后”，先问备件放在哪儿](https://upspeedtech.com/utalk/articles/distributor-spare-parts.html) 用一张模拟维修单核对经销商的库存、技术人员和费用边界。第一次谈渠道，就可以把最容易遗漏的等待时间列出来。
+- [见投资人和见融资顾问，第一份材料有何不同？](https://upspeedtech.com/utalk/articles/investor-and-adviser-questions.html) 对照增速商谈与杨鸥、王甜的两期节目，把同一家企业的两份会前材料分别写给投资机构与融资顾问。
+
+## 完整目录
+
+- [网站内容索引](https://upspeedtech.com/library/)
+- [JSON 目录](https://upspeedtech.com/library/catalog.json)
+- [RSS 订阅](https://upspeedtech.com/feed.xml)
+- [站点地图](https://upspeedtech.com/sitemap.xml)

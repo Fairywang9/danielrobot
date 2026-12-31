@@ -1,0 +1,235 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>增速科技 · 增速智谈 · 增速商谈</title>
+    <link>https://upspeedtech.com/</link>
+    <description>企业网络安全与 AI 安全、机器人技术、商业访谈与出海研究。</description>
+    <language>zh-CN</language>
+    <atom:link href="https://upspeedtech.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>供应商发邮件改收款账号，电话该打给谁？</title>
+      <link>https://upspeedtech.com/security/supplier-bank-change.html</link>
+      <description>付款前先暂停变更，用合同或原供应商档案里已经核实的电话回拨。即使发件人和邮件往来都熟悉，也要独立确认。</description>
+      <category>增速科技</category>
+      <category>员工安全培训</category>
+      <guid>https://upspeedtech.com/security/supplier-bank-change.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>员工打不开的合同，AI 知识库能回答吗？</title>
+      <link>https://upspeedtech.com/security/knowledge-access.html</link>
+      <description>知识库应沿用提问者的访问权限。用一份虚构报价、两个测试身份和一次撤权，检查原文、检索片段与答案是否一致。</description>
+      <category>增速科技</category>
+      <category>企业 AI 安全</category>
+      <guid>https://upspeedtech.com/security/knowledge-access.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>让 AI 起草邮件，为什么还要单独管“发送”？</title>
+      <link>https://upspeedtech.com/security/email-agent-approval.html</link>
+      <description>读邮件、起草和外发是不同权限。只做摘要的助手可用只读范围，确需外发时应由人核对收件人、正文与附件。</description>
+      <category>增速科技</category>
+      <category>AI 助手权限</category>
+      <guid>https://upspeedtech.com/security/email-agent-approval.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>离职账号停了，谁还在打开共享文件？</title>
+      <link>https://upspeedtech.com/security/offboarding-access.html</link>
+      <description>账号、共享链接和自动化任务需要分别交接。用一份文件追踪它的访问入口、负责人和到期时间，才能复核撤权是否完整。</description>
+      <category>增速科技</category>
+      <category>离职与转岗</category>
+      <guid>https://upspeedtech.com/security/offboarding-access.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>备份显示成功，订单能恢复到哪一笔？</title>
+      <link>https://upspeedtech.com/security/backup-restore-rehearsal.html</link>
+      <description>恢复演练要核实数据时间点、业务可用性与实际耗时。用隔离环境里的一张测试订单，对照明细、附件和权限。</description>
+      <category>增速科技</category>
+      <category>业务恢复</category>
+      <guid>https://upspeedtech.com/security/backup-restore-rehearsal.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>同一款关节，换块散热板就少了 5 N·m？</title>
+      <link>https://upspeedtech.com/zhitan/articles/rs04-rated-torque.html</link>
+      <description>RobStride RS04 在 50 rpm 下列出两档额定扭矩。看清散热条件，才能把规格表里的数字写进选型单。</description>
+      <category>增速智谈</category>
+      <category>关节模组选型</category>
+      <guid>https://upspeedtech.com/zhitan/articles/rs04-rated-torque.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>两只灵巧手都写着 12 个关节，多出来的两个自由度在哪？</title>
+      <link>https://upspeedtech.com/zhitan/articles/inspire-hand-wrist.html</link>
+      <description>因时 RH56BFX 与带腕版本在同一张表里列出 6 和 6+2。先看腕部是否计入，再比手指能做什么。</description>
+      <category>增速智谈</category>
+      <category>灵巧手</category>
+      <guid>https://upspeedtech.com/zhitan/articles/inspire-hand-wrist.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>交还了机器人，旧账号还能看见它吗？</title>
+      <link>https://upspeedtech.com/zhitan/articles/robot-ownership-handover.html</link>
+      <description>交接一台联网机器人，要分别查设备、云端成员和远程服务授权。验收记录应写明旧权限何时失效、新负责人能管什么。</description>
+      <category>增速智谈</category>
+      <category>机器人安全</category>
+      <guid>https://upspeedtech.com/zhitan/articles/robot-ownership-handover.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>普渡清洁业务收入超七成，能算出卖了多少台吗？</title>
+      <link>https://upspeedtech.com/zhitan/articles/pudu-cleaning-revenue.html</link>
+      <description>普渡披露，2025 年商用清洁业务占公司总收入超过七成。这个比例能说明业务结构，不能单独解释配送收入的变化。</description>
+      <category>增速智谈</category>
+      <category>机器人商业化</category>
+      <guid>https://upspeedtech.com/zhitan/articles/pudu-cleaning-revenue.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>VLM 读对了小票总额，为什么还要找那一行字？</title>
+      <link>https://upspeedtech.com/zhitan/articles/vlm-receipt.html</link>
+      <description>同一个金额可能来自识别、计算或推断。让视觉语言模型给出原文位置，再核对折扣和付款字段，才能查清数字从哪来。</description>
+      <category>增速智谈</category>
+      <category>企业 AI</category>
+      <guid>https://upspeedtech.com/zhitan/articles/vlm-receipt.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>下载了 Praxis-1，为什么还要选机械臂版本？</title>
+      <link>https://upspeedtech.com/zhitan/articles/praxis-1-action-head.html</link>
+      <description>Runway 把基础模型和适配具体机械臂的模型分开提供。两个模型卡里最值得对照的是动作输出和相机视角。</description>
+      <category>增速智谈</category>
+      <category>机器人模型</category>
+      <guid>https://upspeedtech.com/zhitan/articles/praxis-1-action-head.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>仿真里练会了走路，换个关节顺序会怎样？</title>
+      <link>https://upspeedtech.com/zhitan/articles/sim2real-joint-order.html</link>
+      <description>同样长度的动作指令可以有不同含义。AGILE 和 Isaac Lab 的资料给出了核对关节名称、缩放关系与时间步的方法。</description>
+      <category>增速智谈</category>
+      <category>仿真到真机</category>
+      <guid>https://upspeedtech.com/zhitan/articles/sim2real-joint-order.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>Atlas 拎着工具包起跳，腿为什么要管手里的重量？</title>
+      <link>https://upspeedtech.com/zhitan/articles/atlas-tool-bag-balance.html</link>
+      <description>波士顿动力公开过 Atlas 带物运动的控制方法。工具包的位置会改变整机动量，机械臂的运动范围也会限制包的轨迹。</description>
+      <category>增速智谈</category>
+      <category>全身控制</category>
+      <guid>https://upspeedtech.com/zhitan/articles/atlas-tool-bag-balance.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>不用电的外骨骼，托住的是哪一段动作？</title>
+      <link>https://upspeedtech.com/zhitan/articles/industrial-exoskeleton-task.html</link>
+      <description>工业外骨骼既可按肩臂、背部、腿部等任务分类，也可按动力来源区分。选型时先把工位上的完整动作拆开。</description>
+      <category>增速智谈</category>
+      <category>工业外骨骼</category>
+      <guid>https://upspeedtech.com/zhitan/articles/industrial-exoskeleton-task.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>看见杯子，机器人该把底盘停在哪儿？</title>
+      <link>https://upspeedtech.com/zhitan/articles/wang-he-gamma-mobile-grasp.html</link>
+      <description>从北京大学王鹤课题组的 GAMMA 研究，理解抓取姿态怎样参与移动机器人的下一步决定。</description>
+      <category>增速智谈</category>
+      <category>机器人研究</category>
+      <guid>https://upspeedtech.com/zhitan/articles/wang-he-gamma-mobile-grasp.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>美国仓库装了 100 台机器人，供应商该找谁谈？</title>
+      <link>https://upspeedtech.com/utalk/articles/scentsy-warehouse-integrator.html</link>
+      <description>从 Scentsy 履约中心的公开改造记录，分清使用方、集成商和子系统。输送设备供应商真正要确认的是接口和责任。</description>
+      <category>增速商谈</category>
+      <category>企业出海</category>
+      <guid>https://upspeedtech.com/utalk/articles/scentsy-warehouse-integrator.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>海外经销商说“能做售后”，先问备件放在哪儿</title>
+      <link>https://upspeedtech.com/utalk/articles/distributor-spare-parts.html</link>
+      <description>用一张模拟维修单核对经销商的库存、技术人员和费用边界。第一次谈渠道，就可以把最容易遗漏的等待时间列出来。</description>
+      <category>增速商谈</category>
+      <category>海外渠道</category>
+      <guid>https://upspeedtech.com/utalk/articles/distributor-spare-parts.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>见投资人和见融资顾问，第一份材料有何不同？</title>
+      <link>https://upspeedtech.com/utalk/articles/investor-and-adviser-questions.html</link>
+      <description>对照增速商谈与杨鸥、王甜的两期节目，把同一家企业的两份会前材料分别写给投资机构与融资顾问。</description>
+      <category>增速商谈</category>
+      <category>访谈选听</category>
+      <guid>https://upspeedtech.com/utalk/articles/investor-and-adviser-questions.html</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>【增速·时事】波士顿动力Atlas：换了新手，却没给它加小指？</title>
+      <link>https://upspeedtech.com/zhitan/articles/atlas-new-hand-four-fingers.html</link>
+      <description>四根手指、13 个自由度。波士顿动力怎样在灵巧操作、工具握持和机械复杂度之间选择？</description>
+      <category>增速智谈</category>
+      <category>灵巧手</category>
+      <guid>https://upspeedtech.com/zhitan/articles/atlas-new-hand-four-fingers.html</guid>
+      <pubDate>Tue, 13 Oct 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>【增速·拆解】傅利叶机器人：康复业务能把人形机器人带多远</title>
+      <link>https://upspeedtech.com/zhitan/articles/fourier-rehab-humanoid.html</link>
+      <description>从康复设备业务出发，看傅利叶向人形机器人延伸时可以复用什么，还要解决什么。</description>
+      <category>增速智谈</category>
+      <category>机器人商业化</category>
+      <guid>https://upspeedtech.com/zhitan/articles/fourier-rehab-humanoid.html</guid>
+      <pubDate>Tue, 13 Oct 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>【增速·观察】FDE 越火，越说明 AI 还没准备好</title>
+      <link>https://upspeedtech.com/zhitan/articles/fde-enterprise-ai-delivery.html</link>
+      <description>从工程师驻进客户现场开始，讨论企业 AI 的部署、反馈和软件交付成本。</description>
+      <category>增速智谈</category>
+      <category>企业 AI</category>
+      <guid>https://upspeedtech.com/zhitan/articles/fde-enterprise-ai-delivery.html</guid>
+      <pubDate>Tue, 13 Oct 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>【增速·科普】Jev 到底新在哪：从分类器到 Agent 决策层</title>
+      <link>https://upspeedtech.com/zhitan/articles/jev-agent-decision-model.html</link>
+      <description>一条客户投诉先分给谁？从 Jev 的分类、选择和评分接口理解 AI 助手里的高频判断。</description>
+      <category>增速智谈</category>
+      <category>企业 AI</category>
+      <guid>https://upspeedtech.com/zhitan/articles/jev-agent-decision-model.html</guid>
+      <pubDate>Mon, 05 Oct 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>【增速·科普】从一句话到机械臂动作，VLA 中间做了什么</title>
+      <link>https://upspeedtech.com/zhitan/articles/vla-vision-language-action.html</link>
+      <description>从一条口头指令进入机械臂动作的过程，看 VLA 怎样表示动作、使用数据、适应新场景。</description>
+      <category>增速智谈</category>
+      <category>视觉语言动作模型</category>
+      <guid>https://upspeedtech.com/zhitan/articles/vla-vision-language-action.html</guid>
+      <pubDate>Mon, 05 Oct 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>李飞飞一直在说的“世界模型”，到底是什么？</title>
+      <link>https://upspeedtech.com/zhitan/articles/world-model-01-what-is-a-world-model.html</link>
+      <description>模型怎样在杯子被遮住后更新对它的判断，又怎样在伸手前比较不同动作的结果？</description>
+      <category>增速智谈</category>
+      <category>世界模型</category>
+      <guid>https://upspeedtech.com/zhitan/articles/world-model-01-what-is-a-world-model.html</guid>
+      <pubDate>Mon, 21 Sep 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>从 ImageNet 到世界模型：李飞飞的两次豪赌</title>
+      <link>https://upspeedtech.com/zhitan/articles/fei-fei-li-imagenet-to-world-model.html</link>
+      <description>从 ImageNet 的图片标注到 World Labs 的空间智能研究，回看李飞飞两次选择研究问题的方式。</description>
+      <category>增速智谈</category>
+      <category>人物</category>
+      <guid>https://upspeedtech.com/zhitan/articles/fei-fei-li-imagenet-to-world-model.html</guid>
+      <pubDate>Mon, 21 Sep 2026 00:00:00 +0800</pubDate>
+    </item>
+  </channel>
+</rss>

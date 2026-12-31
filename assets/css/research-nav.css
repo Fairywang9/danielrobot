@@ -1,0 +1,31 @@
+/* Scoped navigation for archived reports, store and robot news. */
+.us-research{font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#385375;text-align:left;background:#f5f8fc;border-bottom:1px solid #e4ebf5}
+.us-research>div{max-width:1190px;margin:0 auto;padding:15px 5%}
+.us-research .us-bread{position:static;top:auto;min-height:0;height:auto;width:100%;max-width:none;display:flex;gap:10px;flex-flow:row nowrap;align-items:center;justify-content:flex-start;font:inherit;font-size:13px;line-height:1.7;margin:0;padding:0;background:none;border:none;box-shadow:none;backdrop-filter:none;white-space:nowrap;overflow:hidden}
+.us-research .us-bread>*{display:block!important;font:inherit;color:inherit;min-width:0;padding:0;margin:0}
+.us-research .us-bread>a{flex:none;color:#1b55bd}
+.us-research .us-bread>span:last-child{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.us-research a{color:#1756c0;text-decoration:none;overflow-wrap:anywhere}
+.us-research a:hover{text-decoration:underline}
+.us-research p{font:inherit;margin:9px 0 0;color:inherit;line-height:1.7}
+.us-across>div{padding-block:34px;display:grid;gap:10px}
+.us-across>div>div{display:flex;gap:16px;flex-wrap:wrap;border-top:1px solid #d7dfed;margin-top:12px;padding-top:14px}
+.us-across strong{font-size:18px;color:#122b50}
+@media(max-width:600px){.us-research .us-bread{gap:7px;font-size:12px}.us-research>div{padding:14px 4.5%}.us-across>div{padding-block:26px}}
+@media print{.us-research{display:none}}
+/* Keep historic chart panels within narrow viewports without changing their data. */
+main.container :is(.grid,.flex)>.card,main.container .grid>*,main.container .card,main.container .chart-container{min-width:0;max-width:100%;overflow-wrap:anywhere}
+main.container .chart-container canvas{max-width:100%}
+main.container :has(>.flowchart-step){display:grid;grid-template-columns:1fr;gap:7px}
+main.container :has(>.flowchart-step)>*{margin:0!important}
+main.container .flowchart-arrow{display:none}
+@media (min-width:1120px){main.container :has(>.flowchart-step){display:flex;flex-wrap:nowrap;gap:5px}main.container .flowchart-step{padding-inline:6px;min-width:0;flex:1}main.container .flowchart-arrow{display:block;font-size:1rem}}
+@media(max-width:700px){
+  header.sticky:has(#mainNav){position:static}
+  #mainNav .nav-button{font-size:14px;margin:3px;padding:8px 10px}
+  main.container .tab-button{font-size:14px;margin:3px;padding:8px}
+  main.container .card{padding:15px}
+  main.container h2,main.container h3{overflow-wrap:anywhere}
+  nav[aria-label="报告导航"]{gap:8px 18px!important;font-size:14px}
+}
+@media print{.content-section,.tab-content{display:block!important} #mainNav,.tab-button{display:none}}

@@ -5,5 +5,7 @@ Disallow: /artifacts/
 Disallow: /outputs/
 Disallow: /scripts/
 Disallow: /tools/
+Disallow: /store-api/
+Disallow: /.website-sync/
 
 Sitemap: https://upspeedtech.com/sitemap.xml

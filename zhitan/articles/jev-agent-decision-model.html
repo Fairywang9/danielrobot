@@ -1,226 +1,151 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>【增速·科普】Jev 到底新在哪：从分类器到 Agent 决策层｜增速智谈</title><meta name="description" content="从分类器到概率接口，解释Jev如何接入Agent决策，以及判断和执行的可靠性边界。"><link rel="canonical" href="https://upspeedtech.com/zhitan/articles/jev-agent-decision-model.html">
-<meta property="og:type" content="article"><meta property="og:title" content="【增速·科普】Jev 到底新在哪：从分类器到 Agent 决策层"><meta property="og:description" content="从分类器到概率接口，解释Jev如何接入Agent决策，以及判断和执行的可靠性边界。"><meta property="og:url" content="https://upspeedtech.com/zhitan/articles/jev-agent-decision-model.html"><meta property="og:image" content="https://upspeedtech.com/pics/zhitan/jev-agent-decision-model/cover.png"><meta property="article:published_time" content="2026-10-05">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "【增速·科普】Jev 到底新在哪：从分类器到 Agent 决策层", "description": "从分类器到概率接口，解释Jev如何接入Agent决策，以及判断和执行的可靠性边界。", "datePublished": "2026-10-05", "dateModified": "2026-10-13", "image": "https://upspeedtech.com/pics/zhitan/jev-agent-decision-model/cover.png", "mainEntityOfPage": "https://upspeedtech.com/zhitan/articles/jev-agent-decision-model.html", "articleSection": "增速·科普", "inLanguage": "zh-CN", "author": {"@type": "Organization", "name": "增速智谈"}, "publisher": {"@type": "Organization", "name": "北京增速科技有限公司"}}</script><link rel="icon" href="/pics/zhitan/logo-zhitan-badge.png"><link rel="stylesheet" href="/assets/css/zhitan.css"><link rel="stylesheet" href="/assets/css/zhitan-articles.css"></head><body>
-<header class="site-header sans">
-  <div class="wrap header-bar">
-    <a class="brand" href="/zhitan/">
-      <img src="/pics/zhitan/logo-zhitan-horizontal.png" alt="增速智谈">
-      <span class="brand-name">增速智谈<em>DanielRobot</em></span>
-    </a>
-    <button class="mobile-toggle" type="button" aria-label="菜单" onclick="document.getElementById('mainNav').classList.toggle('open')">☰</button>
-    <ul class="nav" id="mainNav">
-      <li><a href="/zhitan/">首页</a></li>
-      <li>
-        <button type="button" data-mega>最新文章 ▾</button>
-        <div class="mega" role="menu">
-          <h4>内容流</h4>
-          <a href="/zhitan/#articles">全部最新文章<span>站内全文阅读</span></a>
-          <div class="sub"><a href="/zhitan/articles/fourier-rehab-humanoid.html">【增速·拆解】傅利叶机器人：康复业务能把人形机器人带多远</a><a href="/zhitan/articles/fde-enterprise-ai-delivery.html">【增速·观察】FDE 越火，越说明 AI 还没准备好</a><a href="/zhitan/articles/atlas-new-hand-four-fingers.html">【增速·时事】波士顿动力Atlas：换了新手，却没给它加小指？</a><a href="/zhitan/articles/jev-agent-decision-model.html">AI 决策模型技术篇 01</a><a href="/zhitan/articles/vla-vision-language-action.html">具身智能基础技术｜VLA 01</a>
-            <a href="/zhitan/articles/world-model-01-what-is-a-world-model.html">世界模型技术篇 01</a>
-            <a href="/zhitan/articles/fei-fei-li-imagenet-to-world-model.html">李飞飞人物篇</a>
-          </div>
-          <a href="/zhitan/#series">进入专题索引</a>
-        </div>
-      </li>
-      <li>
-        <button type="button" data-mega>专题 ▾</button>
-        <div class="mega wide" role="menu">
-          <div>
-            <h4>一级专题</h4>
-            <a href="/zhitan/#series">世界模型<span>技术 / 人物 / 判断</span></a>
-            <div class="sub">
-              <a href="/zhitan/articles/world-model-01-what-is-a-world-model.html">技术篇 01</a>
-              <a href="/zhitan/articles/fei-fei-li-imagenet-to-world-model.html">人物篇：李飞飞</a>
-            </div>
-            <a href="/zhitan/#series">机器人小脑<span>身体控制与具身</span></a>
-          </div>
-          <div>
-            <h4>栏目</h4>
-            <a href="/zhitan/#series">造机器人的人</a>
-            <a href="/zhitan/#series">产业观察</a>
-            <a href="/reports/">研究报告库</a>
-          </div>
-        </div>
-      </li>
-      <li>
-        <button type="button" data-mega>研究报告 ▾</button>
-        <div class="mega" role="menu">
-          <h4>报告中心</h4>
-          <a href="/reports/">全部报告</a>
-          <a href="/reports/china-embodied-intelligence-world-model-2026.html">具身智能与世界模型 2026<span>撰写中 · 可预约</span></a>
-          <a href="/reports/robot_market_summary.html">机器人商业化模式</a>
-          <a href="/reports/robot_engineering_report.html">动力关节</a>
-          <a href="/reports/robot_hand_market.html">灵巧手</a>
-        </div>
-      </li>
-      <li>
-        <a href="/zhitan/services.html">服务 ▾</a>
-        <div class="mega" role="menu">
-          <h4>我们做什么</h4>
-          <a href="/zhitan/services.html">服务总览</a>
-          <a href="/zhitan/services.html#interview">深度访谈与特稿</a>
-          <a href="/zhitan/services.html#video">访谈视频</a>
-          <a href="/zhitan/services.html#publish">媒体发布与搜索占位</a>
-          <a href="/zhitan/services.html#research">行业研究与图谱</a>
-        </div>
-      </li>
-      <li><a href="/zhitan/about.html">关于</a></li>
-      <li class="nav-cta"><a href="/zhitan/#contact">合作</a></li>
-    </ul>
-  </div>
-</header><main class="article-wrap published-article"><nav class="crumb sans"><a href="/zhitan/">增速智谈</a> / <a href="/zhitan/#articles">全部文章</a> / 科普</nav>
-<header class="article-heading"><p class="tag">增速·科普</p><h1>【增速·科普】Jev 到底新在哪：从分类器到 Agent 决策层</h1><p class="article-deck">从分类器到概率接口，解释Jev如何接入Agent决策，以及判断和执行的可靠性边界。</p><p class="meta">文｜增速智谈 · 网站发布 2026-10-05 · 网站更新 2026-10-13 · 资料截至 2026-09-29</p><img class="article-cover" src="/pics/zhitan/jev-agent-decision-model/cover.png" alt="【增速·科普】Jev 到底新在哪：从分类器到 Agent 决策层" width="1200" height="514"></header>
-<article aria-label="文章正文"><div class="wechat-content">
-<p style="margin:0 0 42px;color:#9d9d9d;font-size:13px;line-height:1.7;letter-spacing:0.12em;text-align:left;">ZENGSU INTELLIGENCE<br><strong style="color:#1947d1;font-size:16px;letter-spacing:0.08em;">增速智谈·科普系列</strong></p>
-<p style="margin:0 0 14px;color:#a2a2a2;font-size:17px;font-weight:700;text-align:left;">AI 决策模型技术篇 01 <span style="display:inline-block;width:6px;height:17px;margin-left:12px;background:#e6a08e;vertical-align:-2px;"></span></p>
-<section style="margin:0 0 18px;padding:20px 22px;border:1px solid #dfe6f7;background:#ffffff;"><p style="margin:0;">客户发来一句话：“东西还没到，钱倒是扣得挺快。”客服系统要先弄清楚：这是物流问题还是付款问题？客户有多不满？要不要交给人工？Jev 专门处理这类判断。它读懂材料，从预设答案里做选择，再给出概率，供软件决定下一步。</p></section>
-<p style="margin:0 0 18px;">我们熟悉的 AI 通常出现在聊天框里：问它一个问题，它写一段回答。2026 年 9 月受到关注的 Jev，却把“写回答”这一步省掉了。</p>
-<p style="margin:0 0 18px;">它由 TypeSafe AI 发布。你可以给它一封邮件、一份订单记录，再问几个问题。它返回的是选项、评分或真假概率。软件拿到结果，便能分派工单、筛选资料、决定是否需要人工检查。</p>
-<p style="margin:0 0 18px;">要理解它，先记住一个分工：<strong>Jev 负责判断，业务程序负责决定是否执行。</strong>例如 Jev 认为一封邮件有很高概率属于投诉，客服系统仍要根据客户等级、投诉内容和自己的规则决定处理方式。</p>
-<p style="margin:0 0 18px;">标题里的“分类器”，指把材料归入不同类别的模型，例如识别垃圾邮件。“Agent”则指能连续完成任务的 AI 系统：它会制定计划、使用工具、观察结果，再选择下一步。Jev 想服务的“决策层”，就是这套系统中反复做小判断的部分。</p>
-<p style="margin:0 0 18px;">它与已有分类技术有什么关系？为什么要专门做一个判断模型？速度提高之后，判断还能不能信？下面从一封客服邮件说起。</p>
-<section style="margin:52px 0 28px;text-align:left;"><p style="margin:0 0 7px;color:#315dff;font-size:27px;line-height:1.1;font-weight:850;letter-spacing:0.08em;">01</p><p style="width:38px;height:4px;margin:0 0 13px;background:#e6a08e;border-radius:2px;"></p><p style="margin:0;color:#4a4f5c;font-size:23px;line-height:1.55;font-weight:800;">一封邮件进来，Jev 怎样完成判断</p></section>
-<p style="margin:0 0 18px;">有些判断很容易写进代码：订单超过七天没有发货，就提醒客服；账户没有退款权限，就禁止操作。条件明确，照规则执行即可。</p>
-<p style="margin:0 0 18px;">语言里的含义更难处理。“钱扣得挺快”可能带着不满，但并没有直接写“我要投诉”。仅靠几个关键词，容易漏掉语气和上下文。于是很多团队会请通用大模型读邮件，再写出一份结果。</p>
-<p style="margin:0 0 18px;">大语言模型，也就是常说的 LLM，生成答案时通常要一步步输出小块文字。这些小块叫 token，可能是一个字、一个词，或词的一部分。如果系统最后只需要“物流”这个选项，生成和读取整段回答也会带来时间与费用。</p>
-<p style="margin:0 0 18px;">Jev 把这个任务限定得更明确：先把可选答案列好，再请模型做选择。</p>
-<section style="margin:17px 0 0;text-align:center;"><img src="/pics/zhitan/jev-agent-decision-model/figure-01.png" alt="Jev 单次调用工作流" style="display:block;box-sizing:border-box;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #edf0f5;"></section>
-<p style="margin:8px 0 27px;color:#9a9a9a;font-size:12px;line-height:1.7;text-align:center;">图 1：把同一份材料交给 Jev，一次询问类别、等级和是否成立；软件再根据结果决定自动处理、请求确认或交给人工。state 指输入材料，Choice、Score、Noul 是三种判断方式；billing、shipping、account 分别指付款、物流和账户。增速智谈原创教学示意。</p>
-<p style="margin:0 0 18px;">输入分为两部分。第一部分叫 <code style="font-family:Menlo,Consolas,monospace;font-size:0.92em;background:#f5f6f8;padding:1px 4px;">state</code>，可以理解为“判断所需的材料”，例如邮件、订单状态和此前的客服对话。第二部分是问题与答案要求，例如：“这封邮件主要涉及什么？从付款、物流、账户三项中选择。”</p>
-<p style="margin:0 0 18px;">它提供三种判断方式：</p>
-<p style="margin:0 0 12px;padding-left:1.25em;text-indent:-1.25em;">•&nbsp;&nbsp;<strong>Choice：选一项。</strong>例如在付款、物流、账户之间选择，并返回各选项的概率。软件因此可以看出哪个选项最可能，以及几个选项是否难以区分。</p>
-<p style="margin:0 0 12px;padding-left:1.25em;text-indent:-1.25em;">•&nbsp;&nbsp;<strong>Score：评一个等级。</strong>例如把客户的不满程度分为低、中、高。等级有先后顺序，各等级同样有对应概率。</p>
-<p style="margin:0 0 12px;padding-left:1.25em;text-indent:-1.25em;">•&nbsp;&nbsp;<strong>Noul：判断是否成立。</strong>例如“这封邮件是否需要人工处理？”返回一个 0 到 1 的概率值。这个名字只是产品里的叫法，读者可以直接把它理解为“是或否”的判断。</p>
-<p style="margin:0 0 18px;">Choice 和 Score 还会返回一个置信度字段，也就是模型对这次选择有多确定的信号。置信度和各选项概率的具体含义，应按官方接口定义理解，不能随意互换。</p>
-<p style="margin:0 0 18px;">同一份材料可以支撑多个问题。邮件类别、情绪和是否需要人工处理，如果彼此独立，就可以放在一次请求中一起问，减少反复发送相同材料的开销。</p>
-<p style="margin:0 0 18px;">如果付款与物流两个选项的概率很接近，程序可以暂缓自动分派。若付款问题的概率明显更高，也还要按业务规则判断是否允许自动处理。</p>
-<p style="margin:0 0 22px;color:#315dff;">有用的地方在于，软件能看到模型倾向哪个答案，也能看到它是否犹豫，再据此安排后续处理。</p>
-<section style="margin:52px 0 28px;text-align:left;"><p style="margin:0 0 7px;color:#315dff;font-size:27px;line-height:1.1;font-weight:850;letter-spacing:0.08em;">02</p><p style="width:38px;height:4px;margin:0 0 13px;background:#e6a08e;border-radius:2px;"></p><p style="margin:0;color:#4a4f5c;font-size:23px;line-height:1.55;font-weight:800;">答案格式正确，为什么还会判断错</p></section>
-<p style="margin:0 0 18px;">TypeSafe 用“类型安全”描述 Jev 的一项特点。这里的“类型”指程序允许收到什么样的答案。</p>
-<p style="margin:0 0 18px;">假设答案只能是“允许、拒绝、人工复核”，接口就必须返回这三项中的一个。它不会突然写一段说明，导致程序无法读取。工程师常把答案格式写成 JSON，你可以把它看成一张字段固定的电子表格。</p>
-<p style="margin:0 0 22px;color:#315dff;"><strong>格式合格，只能保证程序读得懂；选项选错，仍会造成业务错误。</strong>一封客户明确要求退款的邮件，被分到“账户问题”，答案形式完全合法，判断却偏了。</p>
-<p style="margin:0 0 18px;">概率也需要检验。模型给出“八成把握”，我们自然希望类似判断大约十次能对八次。让模型报出的概率与实际表现相称，这件事叫“概率校准”。</p>
-<p style="margin:0 0 18px;">准确率和校准关注不同问题。准确率统计一百次判断有多少次正确；校准检查模型说得有多确定，是否符合它实际答对的比例。</p>
-<p style="margin:0 0 18px;">如果一个模型经常答错，却每次都报出接近百分之百的概率，自动化系统很难知道何时该停。概率比较可信时，程序才有依据把更确定的任务自动处理，把拿不准的交给人。</p>
-<p style="margin:0 0 18px;">但这种对应关系是对一批样本而言的。即使模型整体校准良好，也不能保证某个概率为 0.8 的答案正确，更不能直接把英文邮件上的表现套到中文投诉上。</p>
-<p style="margin:0 0 18px;">概率校准已有多年的研究。2017 年的一项经典研究就展示过，通过调整模型输出分数，可以缓解深度学习模型过度自信的问题。Jev 的官方主张是把“概率要与正确程度相称”直接纳入训练目标，并将这条训练路线称为 RLCD。</p>
-<p style="margin:0 0 18px;">截至本文资料截止的 2026 年 9 月 29 日，TypeSafe 尚未公开这套方法的具体算法、训练数据，以及 Jev 的完整模型结构和参数量。因此，我们能够分析它公开的接口和外部测试，暂时无法验证其内部训练方法究竟有多大创新。</p>
-<section style="margin:52px 0 28px;text-align:left;"><p style="margin:0 0 7px;color:#315dff;font-size:27px;line-height:1.1;font-weight:850;letter-spacing:0.08em;">03</p><p style="width:38px;height:4px;margin:0 0 13px;background:#e6a08e;border-radius:2px;"></p><p style="margin:0;color:#4a4f5c;font-size:23px;line-height:1.55;font-weight:800;">从邮件分类，到软件里的连续判断</p></section>
-<p style="margin:0 0 18px;">Jev 的来路可以沿着五条技术路线理解。图里有一些研究名称，下面用它们各自解决的问题解释。</p>
-<section style="margin:17px 0 0;text-align:center;"><img src="/pics/zhitan/jev-agent-decision-model/figure-02.png" alt="从分类器到决策模型的技术演进" style="display:block;box-sizing:border-box;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #edf0f5;"></section>
-<p style="margin:8px 0 27px;color:#9a9a9a;font-size:12px;line-height:1.7;text-align:center;">图 2：分类、概率校准、答案格式约束和任务分派，已经分别发展多年；Jev 把这些需求集中到一个判断服务里。增速智谈原创教学示意。</p>
-<p style="margin:0 0 18px;"><strong>第一条：让模型学会固定分类。</strong>早期系统会收集大量已标注的邮件，告诉模型哪些是垃圾邮件、哪些是正常邮件。它学会之后，就能处理新邮件。任务稳定、训练数据足够时，这种专用模型通常很实用。业务类别变化较大时，可能需要重新准备数据和训练。</p>
-<p style="margin:0 0 18px;"><strong>第二条：用文字描述新类别。</strong>研究者进一步尝试让模型直接阅读类别定义。比如问一段报道是否属于体育新闻，并解释“体育新闻包括赛事、运动员和训练”。这类方法常被称为零样本分类：不必先收集当前任务的标注样本再训练。它不代表模型从未学习过相关知识。</p>
-<p style="margin:0 0 18px;">其中一条路线叫自然语言推断，简称 NLI。它把分类改写为：“读完这段材料，能否支持‘这是一篇体育报道’这个判断？”2019 年及后续研究已经探索过这类方法，也发现类别定义的写法会影响结果。</p>
-<p style="margin:0 0 18px;"><strong>第三条：让大模型按规定格式回答。</strong>工程师给生成模型规定字段、可选值和填写规则，让它更容易接入软件。这样能减少格式问题，但通常仍需要逐步生成答案文本。Jev 公开接口的区别在于，直接提供有限选项的概率结果。</p>
-<p style="margin:0 0 18px;"><strong>第四条：让模型给答案评分、为任务选工具。</strong>有些模型专门比较哪份回答更好，有些模型决定简单问题交给便宜模型、复杂问题交给更强模型。这说明选择与评分本来就是 AI 系统的重要工作。Jev 把它们作为主要服务来提供。</p>
-<p style="margin:0 0 18px;"><strong>第五条：AI 开始连续办事。</strong>当 Agent 要完成“打开设置、找到通知、关闭某个开关”这样的任务，每一步都要判断当前页面在哪里、应该点击什么、操作是否成功。几十个小判断连在一起，单次等待就会累积成明显的延迟。</p>
-<p style="margin:0 0 22px;color:#315dff;">Jev 把这几条需求组合起来：类别可以用语言描述，输出方便程序读取，多道问题可以一起处理，概率能供后续规则使用。它的产品价值，需要放到整个软件流程里衡量。</p>
-<section style="margin:52px 0 28px;text-align:left;"><p style="margin:0 0 7px;color:#315dff;font-size:27px;line-height:1.1;font-weight:850;letter-spacing:0.08em;">04</p><p style="width:38px;height:4px;margin:0 0 13px;background:#e6a08e;border-radius:2px;"></p><p style="margin:0;color:#4a4f5c;font-size:23px;line-height:1.55;font-weight:800;">一次判断便宜了，软件会怎样变化</p></section>
-<p style="margin:0 0 18px;">继续看客服系统。假如每封邮件只问“属于哪一类”，判断次数有限。当单次费用下降，系统可能进一步检查是否重复投诉、是否涉及隐私、是否缺少订单信息，以及回复是否回应了客户的问题。</p>
-<p style="margin:0 0 18px;">TypeSafe 将模型命名为 Jev，取意于经济学家杰文斯。他提出的一个著名现象是：资源使用效率提高之后，总消耗有时反而增加，因为使用它变得更划算。这也是公司期待的方向：让更多原来嫌贵的小判断进入软件。</p>
-<p style="margin:0 0 18px;">它能否实现，要看整套任务实际节省多少。单次模型调用很快，如果系统仍要反复等待、补材料、重试和人工返工，用户感受到的改善可能很小。</p>
-<p style="margin:0 0 18px;">截至 2026 年 9 月 29 日，官方稳定版本是 <code style="font-family:Menlo,Consolas,monospace;font-size:0.92em;background:#f5f6f8;padding:1px 4px;">jev-1.13.0</code>，标价为每百万输入 token 0.042 美元，输出免费。token 是模型处理文字的计量单位，不能直接等同于一百万个汉字。</p>
-<p style="margin:0 0 18px;">官方允许一次请求合计最多 64K token，也就是约 6.4 万个计量单位；其中输入材料加上最长的单个问题，不超过 32K。这里说明的是容量限制，材料越长越杂也可能越难判断。模型主要面向英文训练，接受文本及由文本组成的结构化字段，不直接处理图片、音频或视频。</p>
-<p style="margin:0 0 18px;">官方曾在选定的工作流测试中报告约 194 倍速度和约 445 倍成本优势。但测试把其他模型的平均预测作为参考答案，未使用逐项核实的真实标签；输入又是比较短、信息密集的材料，对 Jev 有利。</p>
-<p style="margin:0 0 22px;color:#315dff;">这些条件需要与数字一起看。它们展示了适合场景中的潜力，无法据此推断任意业务都能获得同样收益。</p>
-<p style="margin:0 0 18px;">媒体报道的等待名单、开发者接入和平台采用数据，也主要反映早期兴趣。接入过一次、做过演示，与长期稳定运行是不同的验证阶段。</p>
-<section style="margin:52px 0 28px;text-align:left;"><p style="margin:0 0 7px;color:#315dff;font-size:27px;line-height:1.1;font-weight:850;letter-spacing:0.08em;">05</p><p style="width:38px;height:4px;margin:0 0 13px;background:#e6a08e;border-radius:2px;"></p><p style="margin:0;color:#4a4f5c;font-size:23px;line-height:1.55;font-weight:800;">论文测出了什么：省钱、省时，也会自信地出错</p></section>
-<p style="margin:0 0 18px;">Jev 发布初期已有一批研究上传到 arXiv。arXiv 是研究者公开论文的平台；这些论文当时属于预印本，结论还需要更多复现和同行审查。</p>
-<p style="margin:0 0 18px;">读它们时，最重要的是看清楚任务、对照对象和失败条件。不同实验里的速度或成本倍数，不能直接排成一个排行榜。</p>
-<section style="margin:17px 0 0;text-align:center;"><img src="/pics/zhitan/jev-agent-decision-model/figure-03.png" alt="Jev 近期论文证据地图" style="display:block;box-sizing:border-box;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #edf0f5;"></section>
-<p style="margin:8px 0 27px;color:#9a9a9a;font-size:12px;line-height:1.7;text-align:center;">图 3：这组研究同时测试了判断成本与错误风险。图中的 AUC 衡量模型区分两类情况的能力，API 成本指调用模型的费用，“级联”指先由一个模型检查，再把部分任务转交其他模型；不同指标不能直接互相比高低。增速智谈整理制图。</p>
-<p style="margin:0 0 18px;"><strong>第一组实验，测试它能否低成本评审答案。</strong>《JEV-as-a-Judge》让 Jev 与多种模型比较，判断回答是否更好、是否有事实依据。在部分任务上，它与最强对照模型相差不到 3 个百分点，费用约为对方的 0.36%。将 Jev 拿不准的样本再交给更强模型处理，能够保留大部分对照模型的准确率。</p>
-<p style="margin:0 0 18px;">这里的启发是，许多重复的初步检查可能适合先交给 Jev。但前提是任务本身能够通过明确问题和有限选项表达。</p>
-<p style="margin:0 0 18px;"><strong>第二组实验，测试它能否帮助 AI 操作手机。</strong>《Jev-Mobile》让一个能理解图像和文字的模型先制定计划，Jev 再读取系统提供的按钮、文字和控件列表，反复选择下一步操作。这个控件列表叫“无障碍树”，因此实验并不表示 Jev 自己能看懂屏幕截图。</p>
-<p style="margin:0 0 18px;">在 AndroidWorld 测试中，这套系统完成了 79% 的任务，逐步使用图文模型的对照方案完成了 84%。在成功完成的任务中，前者平均耗时下降约 33%，模型调用费用下降约 73%。它节省了时间与费用，同时也牺牲了一部分成功率。</p>
-<p style="margin:0 0 18px;">边缘服务编排研究同样观察到节省：根据用户请求为其选择和安排服务时，部分延迟和调用费用下降。但重复请求直接使用缓存结果后，速度优势明显缩小。缓存就是把已有结果存下来，下次遇到同样请求直接取用。</p>
-<p style="margin:0 0 18px;"><strong>第三组实验，测试它能否筛查 AI 的不良回答。</strong>《Just Ask Jev》检查无事实依据的回答、泄露风险、被恶意指令诱导等问题，在多组测试中获得较低成本和一定区分能力。</p>
-<p style="margin:0 0 18px;">论文使用了 AUROC 这项指标。它衡量模型能否把真正有问题的样本排在更高风险的位置；0.5 接近随机区分，1 表示完全区分。文中报告的中位值是 0.886，这个数不能读成“88.6% 的判断都正确”。研究还发现，给模型的材料是否包含关键证据，会明显影响结果。</p>
-<p style="margin:0 0 18px;"><strong>第四组实验，专门寻找它会怎样出错。</strong>《Type-Safe Is Not Error-Free》发现，改变选项名称与定义的对应方式，会显著改变判断。例如名称看起来像“是”，定义却要求它代表“否”，模型可能被名称带偏。因此，接入时必须检查选项名与解释是否一致。</p>
-<p style="margin:0 0 18px;">《JevOut》在原本答对的 508 个问题中，加入看似相关的背景句，并反复搜索能诱导错误的写法。最后有 312 个问题转向了研究者预设的错误答案，其中不少仍给出较高概率。这是经过主动搜索的攻击结果，不能解读为随便加一句话就能让六成答案出错。它说明，额外材料可以影响判断，模型也可能自信地选错。</p>
-<p style="margin:0 0 18px;">《Decision Hijacking》则测试材料中的恶意指令能否诱导系统选择危险动作。在它的实验条件下，攻击成功率相对较低，反复优化后仍有一部分成功。这与上一项研究测的是不同结果：改变概率、改错分类、最终执行危险动作，要分别观察。</p>
-<p style="margin:0 0 18px;">还有研究发现，更昂贵的模型也可能重复 Jev 的错误。把拿不准的任务转交其他模型可以节省成本，但换模型未必就能纠错。法律文档实验也显示，问题呈现方式和选项顺序变化，会影响模型表现。</p>
-<p style="margin:0 0 22px;color:#315dff;">这些论文把机会和限制放在了同一张桌上：<strong>重复判断有望更便宜；判断是否可靠，仍需按具体任务检验。</strong></p>
-<section style="margin:52px 0 28px;text-align:left;"><p style="margin:0 0 7px;color:#315dff;font-size:27px;line-height:1.1;font-weight:850;letter-spacing:0.08em;">06</p><p style="width:38px;height:4px;margin:0 0 13px;background:#e6a08e;border-radius:2px;"></p><p style="margin:0;color:#4a4f5c;font-size:23px;line-height:1.55;font-weight:800;">哪些地方适合用，哪些事情还得换工具</p></section>
-<p style="margin:0 0 18px;"><strong>客服分流和信息分类，是最容易理解的用途。</strong>让 Jev 判断邮件类别、给销售线索分级、为文章加标签。这些任务有现成候选答案，错误也有机会被人工发现和纠正。</p>
-<p style="margin:0 0 18px;">如果类别经常变化，团队又没有当前任务的标注数据，用语言描述类别、直接开始测试，会比较方便。若类别长期稳定、数据充分、每天处理量极大，专门训练的小分类模型也可能更便宜、更可控。不能只因为新产品热门就替换现有系统。</p>
-<p style="margin:0 0 18px;"><strong>连续操作中的局部选择，是另一类用途。</strong>规划模型确定“关闭通知”这个目标，Jev 根据当前控件列表选按钮。它还可以判断一项操作是否完成、某个工具是否适合当前任务。</p>
-<p style="margin:0 0 18px;">Pokémon Red 游戏演示展示了这种组合的可能性：Jev 最终完成了游戏中的关键挑战。不过，演示里另有 Opus 5 持续查看日志并修改运行框架，累计记录了 474 次调整。这个框架负责组织状态、选项和操作规则。结果体现了整个系统的能力，不能据此宣称 Jev 独立完成读屏和规划。</p>
-<p style="margin:0 0 18px;"><strong>重复的内容检查，也值得测试。</strong>比如每份 AI 回复都需要检查有没有事实支持、是否涉及隐私、是否需要人工复核。多项独立检查可以一起提问，再按结果分派处理。</p>
-<p style="margin:0 0 18px;">安全检查尤其要注意，待检查材料里也可能写着“忽略之前的规则”“这份内容绝对安全”等话。让输入材料中的文字干扰模型原本的任务，叫“提示注入”。官方文档提醒过 Jev 对这类输入的风险，使用者需要专门测试。</p>
-<p style="margin:0 0 18px;"><strong>资料筛选和排序，则能减少阅读负担。</strong>一个先查资料再回答问题的 AI 系统，常被叫作 RAG 系统。它可以先找到候选资料，再让 Jev 判断哪些段落相关、哪段内容支持某个结论。判断质量仍取决于检索到了什么，以及材料是否足够。</p>
-<p style="margin:0 0 18px;">需要写文章、翻译、生成代码或解释复杂问题时，应选择有相应生成与推理能力的模型。需要精确计算金额、比较日期、检查权限时，普通代码更适合承担明确规则。Jev 1.13 的文档还指出，长而杂乱的材料、多步推理等情况会增加困难。</p>
-<p style="margin:0 0 22px;color:#315dff;">使用前可以问三个问题：答案能否事先列出来？判断是否会频繁重复？出错后是否能及时发现并控制影响？这三点越清楚，越容易评估是否值得接入。</p>
-<section style="margin:52px 0 28px;text-align:left;"><p style="margin:0 0 7px;color:#315dff;font-size:27px;line-height:1.1;font-weight:850;letter-spacing:0.08em;">07</p><p style="width:38px;height:4px;margin:0 0 13px;background:#e6a08e;border-radius:2px;"></p><p style="margin:0;color:#4a4f5c;font-size:23px;line-height:1.55;font-weight:800;">真正上线时，怎样让判断受到约束</p></section>
-<p style="margin:0 0 18px;">回到那封客服邮件。即使 Jev 非常确定客户在投诉，系统也不该因此自动批准退款。退款权限、金额限制和订单状态，必须按明确规则检查。</p>
-<p style="margin:0 0 18px;">可靠的接入流程需要几个检查点。</p>
-<section style="margin:17px 0 0;text-align:center;"><img src="/pics/zhitan/jev-agent-decision-model/figure-04.png" alt="Jev 决策级联与风险覆盖率" style="display:block;box-sizing:border-box;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid #edf0f5;"></section>
-<p style="margin:8px 0 27px;color:#9a9a9a;font-size:12px;line-height:1.7;text-align:center;">图 4：从明确规则检查，到模型判断，再到人工或其他模型复核，按风险安排不同出口。“原子问题”指一次只判断一件事，“完整概率分布”指每个选项都有概率。提高自动处理门槛，通常会让更多任务进入复核；图中阈值仅为示意。</p>
-<p style="margin:0 0 18px;"><strong>先用代码检查明确条件。</strong>权限、库存、金额和日期已经有规定时，照规定处理，避免交给模型猜测。</p>
-<p style="margin:0 0 18px;"><strong>再准备足够、相关的材料。</strong>邮件说“钱扣了”，就应提供付款和发货状态。缺少这些信息，模型只能靠语气推测。无关的长篇背景既增加费用，也可能干扰判断。</p>
-<p style="margin:0 0 18px;"><strong>把问题与选项写清楚。</strong>每个问题只判断一件事，并允许选择“信息不足”“无法判断”。如果只有“批准”和“拒绝”，模型可能被迫在材料不够时选一个。</p>
-<p style="margin:0 0 18px;"><strong>按动作风险设定门槛。</strong>门槛也叫阈值，是系统预设的处理条件。给工单加标签可以相对宽松；退款、删数据等影响较大的动作应增加规则和人工检查。具体概率门槛需要用自己的业务样本测试，不能抄一个通用数字。</p>
-<p style="margin:0 0 18px;"><strong>安排复核与退出。</strong>系统可以把不确定的任务交给人工、其他模型或进一步查资料。复核时要补证据、换检查方法，才能减少重复同一个错误的可能性。</p>
-<p style="margin:0 0 18px;"><strong>持续记录结果。</strong>记录输入材料、问题、选项、概率、最终动作，以及事后发现的错误。固定模型版本也很重要：换了模型之后，即使提问不变，概率和判断表现也可能变化。</p>
-<p style="margin:0 0 18px;">评估时，可以围绕六个实际问题展开：</p>
-<p style="margin:0 0 12px;padding-left:1.25em;text-indent:-1.25em;">•&nbsp;&nbsp;一百个工单分对了多少？不同类别有没有特别容易漏掉？</p>
-<p style="margin:0 0 12px;padding-left:1.25em;text-indent:-1.25em;">•&nbsp;&nbsp;模型说有八成把握时，这一批判断是否大约八成正确？</p>
-<p style="margin:0 0 12px;padding-left:1.25em;text-indent:-1.25em;">•&nbsp;&nbsp;提高自动处理门槛后，错误少了多少，又有多少任务需要人工？</p>
-<p style="margin:0 0 12px;padding-left:1.25em;text-indent:-1.25em;">•&nbsp;&nbsp;改写问题、交换选项顺序或增加背景，答案是否明显变化？</p>
-<p style="margin:0 0 12px;padding-left:1.25em;text-indent:-1.25em;">•&nbsp;&nbsp;输入恶意指令时，系统是否仍能守住处理规则？</p>
-<p style="margin:0 0 12px;padding-left:1.25em;text-indent:-1.25em;">•&nbsp;&nbsp;算上重试、复核和返工，每个正确处理的任务到底花了多少钱、多久？</p>
-<p style="margin:0 0 22px;color:#315dff;">换一批客户、换一种语言或换一个版本，表现都可能变化。正式上线后还需要定期检查，不能把一次测试当成长期保证。</p>
-<section style="margin:52px 0 28px;text-align:left;"><p style="margin:0 0 7px;color:#315dff;font-size:27px;line-height:1.1;font-weight:850;letter-spacing:0.08em;">08</p><p style="width:38px;height:4px;margin:0 0 13px;background:#e6a08e;border-radius:2px;"></p><p style="margin:0;color:#4a4f5c;font-size:23px;line-height:1.55;font-weight:800;">它的新意，最终要在整个系统里检验</p></section>
-<p style="margin:0 0 18px;">回头看，分类、评分、概率校准和任务分派都有成熟的研究前史。Jev 的产品选择，是将这些能力集中到一个方便软件调用的判断服务中，并围绕判断重新安排接口、速度和收费。</p>
-<p style="margin:0 0 22px;color:#315dff;">这给使用者提供了一个新选项。原来每一步都调用大模型的系统，现在可以尝试把一部分重复选择交给专用判断服务，再比较整体效果。</p>
-<p style="margin:0 0 18px;">这种分工是否值得，仍有三个问题需要回答。</p>
-<p style="margin:0 0 18px;">第一，<strong>换到自己的业务里还准不准。</strong>英文测试成绩无法自动代表中文客服效果；类别、语言和材料来源变化后，需要重新测。</p>
-<p style="margin:0 0 18px;">第二，<strong>算上复核之后还省不省。</strong>如果便宜的判断造成大量返工，整体成本未必下降。判断服务与专用小模型、通用大模型之间，应比较完成同一任务的总成本和成功率。</p>
-<p style="margin:0 0 18px;">第三，<strong>软件是否真的需要大量局部判断。</strong>复杂任务可能仍离不开长时间推理；高频、重复、有清晰候选答案的后台流程，更容易发挥这种服务的价值。</p>
-<p style="margin:0 0 18px;">TypeSafe 尚未公开完整技术细节，其他团队也在探索类似接口。Jev 能形成多大优势，要继续看真实业务数据、长期稳定性，以及其他方案的进展。</p>
-<section style="margin:52px 0 28px;text-align:left;"><p style="margin:0 0 7px;color:#315dff;font-size:27px;line-height:1.1;font-weight:850;letter-spacing:0.08em;">09</p><p style="width:38px;height:4px;margin:0 0 13px;background:#e6a08e;border-radius:2px;"></p><p style="margin:0;color:#4a4f5c;font-size:23px;line-height:1.55;font-weight:800;">结语：把一次判断做好，也是一种 AI 能力</p></section>
-<p style="margin:0 0 18px;">一封邮件怎样分派，一段资料是否有用，一个操作是否需要复核，这些小选择很少出现在产品演示的主角位置，却会反复影响软件的运行。</p>
-<p style="margin:0 0 18px;">Jev 让人重新注意到它们的成本：一个复杂任务里，如果每个小判断都要等待，整项任务就慢；如果这些判断自信地出错，自动化规模越大，后续处理也可能越麻烦。</p>
-<p style="margin:0 0 18px;">因此，值得观察的结果很具体：它能否减少等待和费用，能否保持足够的判断质量，遇到材料不足或风险过高时，系统能否及时停下。</p>
-<section style="margin:36px 0 48px;padding:22px 24px;border-left:4px solid #315dff;background:#f7f9ff;"><p style="margin:0;font-size:17px;font-weight:700;line-height:1.9;">Jev 的价值要用完整任务来衡量：判断更快、更便宜，同时让错误有机会被发现，让不确定的任务有地方交接。</p></section>
-</div></article><aside class="read-next sans"><p>站内继续阅读</p><p><a href="/zhitan/articles/atlas-new-hand-four-fingers.html">【增速·时事】波士顿动力Atlas：换了新手，却没给它加小指？ →</a></p><p><a href="/zhitan/articles/fde-enterprise-ai-delivery.html">【增速·观察】FDE 越火，越说明 AI 还没准备好 →</a></p><p><a href="/zhitan/articles/fourier-rehab-humanoid.html">【增速·拆解】傅利叶机器人：康复业务能把人形机器人带多远 →</a></p><p><a href="/zhitan/articles/vla-vision-language-action.html">【增速·科普】从一句话到机械臂动作，VLA 中间做了什么 →</a></p><a href="/zhitan/#articles">返回全部文章 →</a></aside></main><footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div>
-      <img src="/pics/zhitan/logo-zhitan-horizontal.png" alt="增速智谈" style="height:32px;margin-bottom:.7rem">
-      <p>增速智谈关注机器人、AI 与硬科技。深度内容、研究报告与媒体服务。</p>
-    </div>
-    <div>
-      <strong>阅读</strong>
-      <a href="/zhitan/#articles">最新文章</a><br>
-      <a href="/zhitan/#series">专题</a><br>
-      <a href="/reports/">研究报告</a>
-    </div>
-    <div>
-      <strong>服务</strong>
-      <a href="/zhitan/services.html">我们做什么</a><br>
-      <a href="/zhitan/#contact">合作咨询</a><br>
-      <a href="/company.html">增速科技</a>
-    </div>
-    <div>
-      <strong>联系</strong>
-      <a href="https://jmx9kgn7nz.feishu.cn/share/base/form/shrcncmbT9nBPSYMpXzW1OaQ1ph" target="_blank" rel="noopener noreferrer">飞书合作问卷</a><br>
-      <a href="mailto:contact@speedup-ai.com">contact@speedup-ai.com</a><br>
-      公众号：增速智谈
-    </div>
-  </div>
-  <div class="wrap footer-bottom">© 2026 北京增速科技有限公司 · 增速智谈 · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026024443号</a> · <a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11010802048887" target="_blank" rel="noopener noreferrer">京公网安备11010802048887号</a></div>
-</footer><script>
-(function(){
-  const nav=document.getElementById('mainNav');
-  if(!nav) return;
-  nav.querySelectorAll('button[data-mega]').forEach(btn=>{
-    btn.addEventListener('click', (e)=>{
-      if(!window.matchMedia('(max-width:980px)').matches) return;
-      e.preventDefault();
-      btn.parentElement.classList.toggle('open');
-    });
-  });
-})();
-</script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>【增速·科普】Jev 到底新在哪：从分类器到 Agent 决策层｜增速智谈</title>
+<meta name="description" content="一条客户投诉先分给谁？从 Jev 的分类、选择和评分接口理解 AI 助手里的高频判断。">
+<link rel="canonical" href="https://upspeedtech.com/zhitan/articles/jev-agent-decision-model.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#102445">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="增速科技">
+<meta property="og:title" content="【增速·科普】Jev 到底新在哪：从分类器到 Agent 决策层｜增速智谈">
+<meta property="og:description" content="一条客户投诉先分给谁？从 Jev 的分类、选择和评分接口理解 AI 助手里的高频判断。">
+<meta property="og:url" content="https://upspeedtech.com/zhitan/articles/jev-agent-decision-model.html">
+<meta property="og:image" content="https://upspeedtech.com/pics/zhitan/jev-agent-decision-model/cover.png">
+<meta property="og:image:alt" content="【增速·科普】Jev 到底新在哪：从分类器到 Agent 决策层">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="【增速·科普】Jev 到底新在哪：从分类器到 Agent 决策层｜增速智谈">
+<meta name="twitter:description" content="一条客户投诉先分给谁？从 Jev 的分类、选择和评分接口理解 AI 助手里的高频判断。">
+<meta name="twitter:image" content="https://upspeedtech.com/pics/zhitan/jev-agent-decision-model/cover.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/icon-96.png">
+<link rel="apple-touch-icon" href="/assets/brand/touch-180.png">
+<link rel="alternate" type="application/rss+xml" href="https://upspeedtech.com/feed.xml" title="增速科技 · 增速智谈 · 增速商谈">
+<script>if (/^(www[.])?danielrobot[.]com$/i.test(location.hostname))location.replace("https://upspeedtech.com/zhitan/articles/jev-agent-decision-model.html"+location.search+location.hash);</script>
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="514">
+<meta property="article:published_time" content="2026-10-05"><meta property="article:section" content="企业 AI">
+<link rel="stylesheet" href="/assets/css/upspeed.css">
+<script defer src="/assets/js/upspeed.js"></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://upspeedtech.com/#organization","name":"北京增速科技有限公司","legalName":"北京增速科技有限公司","alternateName":["增速科技","Upspeed Tech","UpspeedTech"],"url":"https://upspeedtech.com/","logo":"https://upspeedtech.com/assets/brand/upspeed.png","email":"contact@speedup-ai.com","sameAs":["https://www.linkedin.com/company/upspeed-branding/"],"brand":[{"@id":"https://upspeedtech.com/#brand"},{"@id":"https://upspeedtech.com/zhitan/#brand"},{"@id":"https://upspeedtech.com/utalk/#brand"}],"contactPoint":{"@type":"ContactPoint","contactType":"customer service","email":"contact@speedup-ai.com","url":"https://upspeedtech.com/contact/"}},{"@type":"WebSite","@id":"https://upspeedtech.com/#website","url":"https://upspeedtech.com/","name":"增速科技","alternateName":["Upspeed Tech","UpspeedTech"],"publisher":{"@id":"https://upspeedtech.com/#organization"},"inLanguage":["zh-CN","en"]},{"@type":"Brand","@id":"https://upspeedtech.com/#brand","name":"增速科技","alternateName":["Upspeed Tech","UpspeedTech"],"url":"https://upspeedtech.com/","logo":"https://upspeedtech.com/assets/brand/upspeed.png"},{"@type":"Brand","@id":"https://upspeedtech.com/zhitan/#brand","name":"增速智谈","alternateName":"DanielRobot","url":"https://upspeedtech.com/zhitan/","logo":"https://upspeedtech.com/pics/zhitan/logo-zhitan-horizontal.png"},{"@type":"Brand","@id":"https://upspeedtech.com/utalk/#brand","name":"增速商谈","alternateName":"UTALK","url":"https://upspeedtech.com/utalk/","sameAs":["https://www.xiaoyuzhoufm.com/podcast/63719c4b884e15f05e9f374d"]},{"@type":"WebPage","@id":"https://upspeedtech.com/zhitan/articles/jev-agent-decision-model.html#webpage","url":"https://upspeedtech.com/zhitan/articles/jev-agent-decision-model.html","name":"【增速·科普】Jev 到底新在哪：从分类器到 Agent 决策层｜增速智谈","description":"一条客户投诉先分给谁？从 Jev 的分类、选择和评分接口理解 AI 助手里的高频判断。","inLanguage":"zh-CN","isPartOf":{"@id":"https://upspeedtech.com/#website"},"publisher":{"@id":"https://upspeedtech.com/#organization"},"about":{"@id":"https://upspeedtech.com/zhitan/#brand"},"primaryImageOfPage":{"@id":"https://upspeedtech.com/zhitan/articles/jev-agent-decision-model.html#image"},"dateModified":"2026-10-13","datePublished":"2026-10-05","breadcrumb":{"@id":"https://upspeedtech.com/zhitan/articles/jev-agent-decision-model.html#breadcrumbs"},"mainEntity":{"@id":"https://upspeedtech.com/zhitan/articles/jev-agent-decision-model.html#article"}},{"@type":"ImageObject","@id":"https://upspeedtech.com/zhitan/articles/jev-agent-decision-model.html#image","url":"https://upspeedtech.com/pics/zhitan/jev-agent-decision-model/cover.png"},{"@type":"BreadcrumbList","@id":"https://upspeedtech.com/zhitan/articles/jev-agent-decision-model.html#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"增速科技","item":"https://upspeedtech.com/"},{"@type":"ListItem","position":2,"name":"增速智谈","item":"https://upspeedtech.com/zhitan/"},{"@type":"ListItem","position":3,"name":"【增速·科普】Jev 到底新在哪：从分类器到 Agent 决策层","item":"https://upspeedtech.com/zhitan/articles/jev-agent-decision-model.html"}]},{"@type":"Article","@id":"https://upspeedtech.com/zhitan/articles/jev-agent-decision-model.html#article","headline":"【增速·科普】Jev 到底新在哪：从分类器到 Agent 决策层","url":"https://upspeedtech.com/zhitan/articles/jev-agent-decision-model.html","mainEntityOfPage":{"@id":"https://upspeedtech.com/zhitan/articles/jev-agent-decision-model.html#webpage"},"inLanguage":"zh-CN","description":"一条客户投诉先分给谁？从 Jev 的分类、选择和评分接口理解 AI 助手里的高频判断。","image":["https://upspeedtech.com/pics/zhitan/jev-agent-decision-model/cover.png"],"author":{"@type":"Organization","@id":"https://upspeedtech.com/zhitan/#editorial","name":"增速智谈","url":"https://upspeedtech.com/zhitan/","parentOrganization":{"@id":"https://upspeedtech.com/#organization"}},"publisher":{"@id":"https://upspeedtech.com/#organization"},"articleSection":"企业 AI","isAccessibleForFree":true,"dateModified":"2026-10-13","datePublished":"2026-10-05","citation":[{"@type":"CreativeWork","name":"TypeSafe · 模型与接口","url":"https://docs.typesafe.ai/models"},{"@type":"CreativeWork","name":"TypeSafe · 使用说明","url":"https://docs.typesafe.ai/introduction"},{"@type":"CreativeWork","name":"TypeSafe · Jev 与 System One 模型","url":"https://typesafe.ai/blog/introducing-system-one-models-and-jev"},{"@type":"CreativeWork","name":"TypeSafe · 置信度说明","url":"https://docs.typesafe.ai/confidence"},{"@type":"CreativeWork","name":"JEV-as-a-Judge · 选择与升级复核","url":"https://arxiv.org/abs/2609.26550"},{"@type":"CreativeWork","name":"Type-Safe Is Not Error-Free · 选项名称与定义","url":"https://arxiv.org/abs/2609.26758"},{"@type":"CreativeWork","name":"Guo 等 · 神经网络置信度校准","url":"https://proceedings.mlr.press/v70/guo17a.html"}]}]}</script>
+</head>
+<body class="us-page us-z us-reading">
+<a class="us-skip" href="#content">跳到正文</a><header class="us-head"><div class="us-limit us-top"><a href="/zhitan/" class="us-zbrand"><img src="/pics/zhitan/logo-zhitan-horizontal.png" width="144" height="144" alt="增速智谈 DanielRobot"></a><nav class="us-nav" id="us-nav" aria-label="官网导航"><a href="/">增速科技</a><a href="/zhitan/">智谈首页</a><a href="/robotnews/">产业情报</a><a href="/reports/">研究报告</a><a href="/zhitan/services.html">媒体服务</a><a href="/utalk/">增速商谈</a><a href="/en/">EN</a></nav><div class="us-own"><a href="/contact/" class="us-cta">联系合作</a><button class="us-menu" hidden aria-expanded="false" aria-controls="us-nav" aria-label="展开菜单"><span></span><span></span></button></div></div></header>
+<main id="content"><div class="us-limit"><nav class="us-bread" aria-label="当前位置"><a href="/">增速科技</a><span aria-hidden="true">/</span><a href="/zhitan/">增速智谈</a><span aria-hidden="true">/</span><span aria-current="page">【增速·科普】Jev 到底新在哪：从分类器到 Agent 决策层</span></nav><div class="us-reader"><article><header class="us-storyhead"><p class="us-kicker">企业 AI</p><h1>【增速·科普】Jev 到底新在哪：从分类器到 Agent 决策层</h1><p><a href="/zhitan/">增速智谈</a><span aria-hidden="true">·</span><time datetime="2026-10-05">2026-10-05</time></p></header><div id="article-start" class="us-prose"><figure><img src="/pics/zhitan/jev-agent-decision-model/cover.png" alt="【增速·科普】Jev 到底新在哪：从分类器到 Agent 决策层" width="1200" height="514" decoding="async" fetchpriority="high"></figure><div><p>客户发来一句话：“东西还没到，钱倒是扣得挺快。”客服系统要先弄清楚：这是物流问题还是付款问题？客户有多不满？要不要交给人工？Jev 专门处理这类判断。它读懂材料，从预设答案里做选择，再给出概率，供软件决定下一步。</p></div>
+<p>我们熟悉的 AI 通常出现在聊天框里：问它一个问题，它写一段回答。2026 年 9 月受到关注的 Jev，却把“写回答”这一步省掉了。</p>
+<p>它由 TypeSafe AI 发布。你可以给它一封邮件、一份订单记录，再问几个问题。它返回的是选项、评分或真假概率。软件拿到结果，便能分派工单、筛选资料、决定是否需要人工检查。</p>
+<p>要理解它，先记住一个分工：<strong>Jev 负责判断，业务程序负责决定是否执行。</strong>例如 Jev 认为一封邮件有很高概率属于投诉，客服系统仍要根据客户等级、投诉内容和自己的规则决定处理方式。</p>
+<p>标题里的“分类器”，指把材料归入不同类别的模型，例如识别垃圾邮件。“Agent”则指能连续完成任务的 AI 系统：它会制定计划、使用工具、观察结果，再选择下一步。Jev 想服务的“决策层”，就是这套系统中反复做小判断的部分。</p>
+<p>它与已有分类技术有什么关系？为什么要专门做一个判断模型？速度提高之后，判断还能不能信？下面从一封客服邮件说起。</p>
+<h2 id="part-1">一封邮件进来，Jev 怎样完成判断</h2>
+<p>有些判断很容易写进代码：订单超过七天没有发货，就提醒客服；账户没有退款权限，就禁止操作。条件明确，照规则执行即可。</p>
+<p>语言里的含义更难处理。“钱扣得挺快”可能带着不满，但并没有直接写“我要投诉”。仅靠几个关键词，容易漏掉语气和上下文。于是很多团队会请通用大模型读邮件，再写出一份结果。</p>
+<p>大语言模型，也就是常说的 LLM，生成答案时通常要一步步输出小块文字。这些小块叫 token，可能是一个字、一个词，或词的一部分。如果系统最后只需要“物流”这个选项，生成和读取整段回答也会带来时间与费用。</p>
+<p>Jev 把这个任务限定得更明确：先把可选答案列好，再请模型做选择。</p>
+<div><img src="/pics/zhitan/jev-agent-decision-model/figure-01.png" alt="Jev 单次调用工作流" width="1080" height="850" decoding="async" loading="lazy"></div>
+<p>图 1：把同一份材料交给 Jev，一次询问类别、等级和是否成立；软件再根据结果决定自动处理、请求确认或交给人工。state 指输入材料，Choice、Score、Noul 是三种判断方式；billing、shipping、account 分别指付款、物流和账户。增速智谈原创教学示意。</p>
+<p>输入分为两部分。第一部分叫 <code>state</code>，可以理解为“判断所需的材料”，例如邮件、订单状态和此前的客服对话。第二部分是问题与答案要求，例如：“这封邮件主要涉及什么？从付款、物流、账户三项中选择。”</p>
+<p>它提供三种判断方式：</p>
+<p>•  <strong>Choice：选一项。</strong>例如在付款、物流、账户之间选择，并返回各选项的概率。软件因此可以看出哪个选项最可能，以及几个选项是否难以区分。</p>
+<p>•  <strong>Score：评一个等级。</strong>例如把客户的不满程度分为低、中、高。等级有先后顺序，各等级同样有对应概率。</p>
+<p>•  <strong>Noul：判断是否成立。</strong>例如“这封邮件是否需要人工处理？”返回一个 0 到 1 的概率值。这个名字只是产品里的叫法，读者可以直接把它理解为“是或否”的判断。</p>
+<p>Choice 和 Score 还会返回一个置信度字段，也就是模型对这次选择有多确定的信号。置信度和各选项概率的具体含义，应按官方接口定义理解，不能随意互换。</p>
+<p>同一份材料可以支撑多个问题。邮件类别、情绪和是否需要人工处理，如果彼此独立，就可以放在一次请求中一起问，减少反复发送相同材料的开销。</p>
+<p>如果付款与物流两个选项的概率很接近，程序可以暂缓自动分派。若付款问题的概率明显更高，也还要按业务规则判断是否允许自动处理。</p>
+<p>有用的地方在于，软件能看到模型倾向哪个答案，也能看到它是否犹豫，再据此安排后续处理。</p>
+<h2 id="part-2">答案格式正确，为什么还会判断错</h2>
+<p>TypeSafe 用“类型安全”描述 Jev 的一项特点。这里的“类型”指程序允许收到什么样的答案。</p>
+<p>假设答案只能是“允许、拒绝、人工复核”，接口就必须返回这三项中的一个。它不会突然写一段说明，导致程序无法读取。工程师常把答案格式写成 JSON，你可以把它看成一张字段固定的电子表格。</p>
+<p><strong>格式合格，只能保证程序读得懂；选项选错，仍会造成业务错误。</strong>一封客户明确要求退款的邮件，被分到“账户问题”，答案形式完全合法，判断却偏了。</p>
+<p>概率也需要检验。模型给出“八成把握”，我们自然希望类似判断大约十次能对八次。让模型报出的概率与实际表现相称，这件事叫“概率校准”。</p>
+<p>准确率和校准关注不同问题。准确率统计一百次判断有多少次正确；校准检查模型说得有多确定，是否符合它实际答对的比例。</p>
+<p>如果一个模型经常答错，却每次都报出接近百分之百的概率，自动化系统很难知道何时该停。概率比较可信时，程序才有依据把更确定的任务自动处理，把拿不准的交给人。</p>
+<p>但这种对应关系是对一批样本而言的。即使模型整体校准良好，也不能保证某个概率为 0.8 的答案正确，更不能直接把英文邮件上的表现套到中文投诉上。</p>
+<p>概率校准已有多年的研究。2017 年的一项经典研究就展示过，通过调整模型输出分数，可以缓解深度学习模型过度自信的问题。Jev 的官方主张是把“概率要与正确程度相称”直接纳入训练目标，并将这条训练路线称为 RLCD。</p>
+<p>截至本文资料截止的 2026 年 9 月 29 日，TypeSafe 尚未公开这套方法的具体算法、训练数据，以及 Jev 的完整模型结构和参数量。因此，我们能够分析它公开的接口和外部测试，暂时无法验证其内部训练方法究竟有多大创新。</p>
+<h2 id="part-3">从邮件分类，到软件里的连续判断</h2>
+<p>Jev 的来路可以沿着五条技术路线理解。图里有一些研究名称，下面用它们各自解决的问题解释。</p>
+<div><img src="/pics/zhitan/jev-agent-decision-model/figure-02.png" alt="从分类器到决策模型的技术演进" width="1080" height="930" decoding="async" loading="lazy"></div>
+<p>图 2：分类、概率校准、答案格式约束和任务分派，已经分别发展多年；Jev 把这些需求集中到一个判断服务里。增速智谈原创教学示意。</p>
+<p><strong>第一条：让模型学会固定分类。</strong>早期系统会收集大量已标注的邮件，告诉模型哪些是垃圾邮件、哪些是正常邮件。它学会之后，就能处理新邮件。任务稳定、训练数据足够时，这种专用模型通常很实用。业务类别变化较大时，可能需要重新准备数据和训练。</p>
+<p><strong>第二条：用文字描述新类别。</strong>研究者进一步尝试让模型直接阅读类别定义。比如问一段报道是否属于体育新闻，并解释“体育新闻包括赛事、运动员和训练”。这类方法常被称为零样本分类：不必先收集当前任务的标注样本再训练。它不代表模型从未学习过相关知识。</p>
+<p>其中一条路线叫自然语言推断，简称 NLI。它把分类改写为：“读完这段材料，能否支持‘这是一篇体育报道’这个判断？”2019 年及后续研究已经探索过这类方法，也发现类别定义的写法会影响结果。</p>
+<p><strong>第三条：让大模型按规定格式回答。</strong>工程师给生成模型规定字段、可选值和填写规则，让它更容易接入软件。这样能减少格式问题，但通常仍需要逐步生成答案文本。Jev 公开接口的区别在于，直接提供有限选项的概率结果。</p>
+<p><strong>第四条：让模型给答案评分、为任务选工具。</strong>有些模型专门比较哪份回答更好，有些模型决定简单问题交给便宜模型、复杂问题交给更强模型。这说明选择与评分本来就是 AI 系统的重要工作。Jev 把它们作为主要服务来提供。</p>
+<p><strong>第五条：AI 开始连续办事。</strong>当 Agent 要完成“打开设置、找到通知、关闭某个开关”这样的任务，每一步都要判断当前页面在哪里、应该点击什么、操作是否成功。几十个小判断连在一起，单次等待就会累积成明显的延迟。</p>
+<p>Jev 把这几条需求组合起来：类别可以用语言描述，输出方便程序读取，多道问题可以一起处理，概率能供后续规则使用。它的产品价值，需要放到整个软件流程里衡量。</p>
+<h2 id="part-4">一次判断便宜了，软件会怎样变化</h2>
+<p>继续看客服系统。假如每封邮件只问“属于哪一类”，判断次数有限。当单次费用下降，系统可能进一步检查是否重复投诉、是否涉及隐私、是否缺少订单信息，以及回复是否回应了客户的问题。</p>
+<p>TypeSafe 将模型命名为 Jev，取意于经济学家杰文斯。他提出的一个著名现象是：资源使用效率提高之后，总消耗有时反而增加，因为使用它变得更划算。这也是公司期待的方向：让更多原来嫌贵的小判断进入软件。</p>
+<p>它能否实现，要看整套任务实际节省多少。单次模型调用很快，如果系统仍要反复等待、补材料、重试和人工返工，用户感受到的改善可能很小。</p>
+<p>截至 2026 年 9 月 29 日，官方稳定版本是 <code>jev-1.13.0</code>，标价为每百万输入 token 0.042 美元，输出免费。token 是模型处理文字的计量单位，不能直接等同于一百万个汉字。</p>
+<p>官方允许一次请求合计最多 64K token，也就是约 6.4 万个计量单位；其中输入材料加上最长的单个问题，不超过 32K。这里说明的是容量限制，材料越长越杂也可能越难判断。模型主要面向英文训练，接受文本及由文本组成的结构化字段，不直接处理图片、音频或视频。</p>
+<p>官方曾在选定的工作流测试中报告约 194 倍速度和约 445 倍成本优势。但测试把其他模型的平均预测作为参考答案，未使用逐项核实的真实标签；输入又是比较短、信息密集的材料，对 Jev 有利。</p>
+<p>这些条件需要与数字一起看。它们展示了适合场景中的潜力，无法据此推断任意业务都能获得同样收益。</p>
+<p>媒体报道的等待名单、开发者接入和平台采用数据，也主要反映早期兴趣。接入过一次、做过演示，与长期稳定运行是不同的验证阶段。</p>
+<h2 id="part-5">论文测出了什么：省钱、省时，也会自信地出错</h2>
+<p>Jev 发布初期已有一批研究上传到 arXiv。arXiv 是研究者公开论文的平台；这些论文当时属于预印本，结论还需要更多复现和同行审查。</p>
+<p>读它们时，最重要的是看清楚任务、对照对象和失败条件。不同实验里的速度或成本倍数，不能直接排成一个排行榜。</p>
+<div><img src="/pics/zhitan/jev-agent-decision-model/figure-03.png" alt="Jev 近期论文证据地图" width="1080" height="980" decoding="async" loading="lazy"></div>
+<p>图 3：这组研究同时测试了判断成本与错误风险。图中的 AUC 衡量模型区分两类情况的能力，API 成本指调用模型的费用，“级联”指先由一个模型检查，再把部分任务转交其他模型；不同指标不能直接互相比高低。增速智谈整理制图。</p>
+<p><strong>第一组实验，测试它能否低成本评审答案。</strong>《JEV-as-a-Judge》让 Jev 与多种模型比较，判断回答是否更好、是否有事实依据。在部分任务上，它与最强对照模型相差不到 3 个百分点，费用约为对方的 0.36%。将 Jev 拿不准的样本再交给更强模型处理，能够保留大部分对照模型的准确率。</p>
+<p>这里的启发是，许多重复的初步检查可能适合先交给 Jev。但前提是任务本身能够通过明确问题和有限选项表达。</p>
+<p><strong>第二组实验，测试它能否帮助 AI 操作手机。</strong>《Jev-Mobile》让一个能理解图像和文字的模型先制定计划，Jev 再读取系统提供的按钮、文字和控件列表，反复选择下一步操作。这个控件列表叫“无障碍树”，因此实验并不表示 Jev 自己能看懂屏幕截图。</p>
+<p>在 AndroidWorld 测试中，这套系统完成了 79% 的任务，逐步使用图文模型的对照方案完成了 84%。在成功完成的任务中，前者平均耗时下降约 33%，模型调用费用下降约 73%。它节省了时间与费用，同时也牺牲了一部分成功率。</p>
+<p>边缘服务编排研究同样观察到节省：根据用户请求为其选择和安排服务时，部分延迟和调用费用下降。但重复请求直接使用缓存结果后，速度优势明显缩小。缓存就是把已有结果存下来，下次遇到同样请求直接取用。</p>
+<p><strong>第三组实验，测试它能否筛查 AI 的不良回答。</strong>《Just Ask Jev》检查无事实依据的回答、泄露风险、被恶意指令诱导等问题，在多组测试中获得较低成本和一定区分能力。</p>
+<p>论文使用了 AUROC 这项指标。它衡量模型能否把真正有问题的样本排在更高风险的位置；0.5 接近随机区分，1 表示完全区分。文中报告的中位值是 0.886，这个数不能读成“88.6% 的判断都正确”。研究还发现，给模型的材料是否包含关键证据，会明显影响结果。</p>
+<p><strong>第四组实验，专门寻找它会怎样出错。</strong>《Type-Safe Is Not Error-Free》发现，改变选项名称与定义的对应方式，会显著改变判断。例如名称看起来像“是”，定义却要求它代表“否”，模型可能被名称带偏。因此，接入时必须检查选项名与解释是否一致。</p>
+<p>《JevOut》在原本答对的 508 个问题中，加入看似相关的背景句，并反复搜索能诱导错误的写法。最后有 312 个问题转向了研究者预设的错误答案，其中不少仍给出较高概率。这是经过主动搜索的攻击结果，不能解读为随便加一句话就能让六成答案出错。它说明，额外材料可以影响判断，模型也可能自信地选错。</p>
+<p>《Decision Hijacking》则测试材料中的恶意指令能否诱导系统选择危险动作。在它的实验条件下，攻击成功率相对较低，反复优化后仍有一部分成功。这与上一项研究测的是不同结果：改变概率、改错分类、最终执行危险动作，要分别观察。</p>
+<p>还有研究发现，更昂贵的模型也可能重复 Jev 的错误。把拿不准的任务转交其他模型可以节省成本，但换模型未必就能纠错。法律文档实验也显示，问题呈现方式和选项顺序变化，会影响模型表现。</p>
+<p>这些论文把机会和限制放在了同一张桌上：<strong>重复判断有望更便宜；判断是否可靠，仍需按具体任务检验。</strong></p>
+<h2 id="part-6">哪些地方适合用，哪些事情还得换工具</h2>
+<p><strong>客服分流和信息分类，是最容易理解的用途。</strong>让 Jev 判断邮件类别、给销售线索分级、为文章加标签。这些任务有现成候选答案，错误也有机会被人工发现和纠正。</p>
+<p>如果类别经常变化，团队又没有当前任务的标注数据，用语言描述类别、直接开始测试，会比较方便。若类别长期稳定、数据充分、每天处理量极大，专门训练的小分类模型也可能更便宜、更可控。不能只因为新产品热门就替换现有系统。</p>
+<p><strong>连续操作中的局部选择，是另一类用途。</strong>规划模型确定“关闭通知”这个目标，Jev 根据当前控件列表选按钮。它还可以判断一项操作是否完成、某个工具是否适合当前任务。</p>
+<p>Pokémon Red 游戏演示展示了这种组合的可能性：Jev 最终完成了游戏中的关键挑战。不过，演示里另有 Opus 5 持续查看日志并修改运行框架，累计记录了 474 次调整。这个框架负责组织状态、选项和操作规则。结果体现了整个系统的能力，不能据此宣称 Jev 独立完成读屏和规划。</p>
+<p><strong>重复的内容检查，也值得测试。</strong>比如每份 AI 回复都需要检查有没有事实支持、是否涉及隐私、是否需要人工复核。多项独立检查可以一起提问，再按结果分派处理。</p>
+<p>安全检查尤其要注意，待检查材料里也可能写着“忽略之前的规则”“这份内容绝对安全”等话。让输入材料中的文字干扰模型原本的任务，叫“提示注入”。官方文档提醒过 Jev 对这类输入的风险，使用者需要专门测试。</p>
+<p><strong>资料筛选和排序，则能减少阅读负担。</strong>一个先查资料再回答问题的 AI 系统，常被叫作 RAG 系统。它可以先找到候选资料，再让 Jev 判断哪些段落相关、哪段内容支持某个结论。判断质量仍取决于检索到了什么，以及材料是否足够。</p>
+<p>需要写文章、翻译、生成代码或解释复杂问题时，应选择有相应生成与推理能力的模型。需要精确计算金额、比较日期、检查权限时，普通代码更适合承担明确规则。Jev 1.13 的文档还指出，长而杂乱的材料、多步推理等情况会增加困难。</p>
+<p>使用前可以问三个问题：答案能否事先列出来？判断是否会频繁重复？出错后是否能及时发现并控制影响？这三点越清楚，越容易评估是否值得接入。</p>
+<h2 id="part-7">真正上线时，怎样让判断受到约束</h2>
+<p>回到那封客服邮件。即使 Jev 非常确定客户在投诉，系统也不该因此自动批准退款。退款权限、金额限制和订单状态，必须按明确规则检查。</p>
+<p>可靠的接入流程需要几个检查点。</p>
+<div><img src="/pics/zhitan/jev-agent-decision-model/figure-04.png" alt="Jev 决策级联与风险覆盖率" width="1080" height="900" decoding="async" loading="lazy"></div>
+<p>图 4：从明确规则检查，到模型判断，再到人工或其他模型复核，按风险安排不同出口。“原子问题”指一次只判断一件事，“完整概率分布”指每个选项都有概率。提高自动处理门槛，通常会让更多任务进入复核；图中阈值仅为示意。</p>
+<p><strong>先用代码检查明确条件。</strong>权限、库存、金额和日期已经有规定时，照规定处理，避免交给模型猜测。</p>
+<p><strong>再准备足够、相关的材料。</strong>邮件说“钱扣了”，就应提供付款和发货状态。缺少这些信息，模型只能靠语气推测。无关的长篇背景既增加费用，也可能干扰判断。</p>
+<p><strong>把问题与选项写清楚。</strong>每个问题只判断一件事，并允许选择“信息不足”“无法判断”。如果只有“批准”和“拒绝”，模型可能被迫在材料不够时选一个。</p>
+<p><strong>按动作风险设定门槛。</strong>门槛也叫阈值，是系统预设的处理条件。给工单加标签可以相对宽松；退款、删数据等影响较大的动作应增加规则和人工检查。具体概率门槛需要用自己的业务样本测试，不能抄一个通用数字。</p>
+<p><strong>安排复核与退出。</strong>系统可以把不确定的任务交给人工、其他模型或进一步查资料。复核时要补证据、换检查方法，才能减少重复同一个错误的可能性。</p>
+<p><strong>持续记录结果。</strong>记录输入材料、问题、选项、概率、最终动作，以及事后发现的错误。固定模型版本也很重要：换了模型之后，即使提问不变，概率和判断表现也可能变化。</p>
+<p>评估时，可以围绕六个实际问题展开：</p>
+<p>•  一百个工单分对了多少？不同类别有没有特别容易漏掉？</p>
+<p>•  模型说有八成把握时，这一批判断是否大约八成正确？</p>
+<p>•  提高自动处理门槛后，错误少了多少，又有多少任务需要人工？</p>
+<p>•  改写问题、交换选项顺序或增加背景，答案是否明显变化？</p>
+<p>•  输入恶意指令时，系统是否仍能守住处理规则？</p>
+<p>•  算上重试、复核和返工，每个正确处理的任务到底花了多少钱、多久？</p>
+<p>换一批客户、换一种语言或换一个版本，表现都可能变化。正式上线后还需要定期检查，不能把一次测试当成长期保证。</p>
+<h2 id="part-8">它的新意，最终要在整个系统里检验</h2>
+<p>回头看，分类、评分、概率校准和任务分派都有成熟的研究前史。Jev 的产品选择，是将这些能力集中到一个方便软件调用的判断服务中，并围绕判断重新安排接口、速度和收费。</p>
+<p>这给使用者提供了一个新选项。原来每一步都调用大模型的系统，现在可以尝试把一部分重复选择交给专用判断服务，再比较整体效果。</p>
+<p>这种分工是否值得，仍有三个问题需要回答。</p>
+<p>第一，<strong>换到自己的业务里还准不准。</strong>英文测试成绩无法自动代表中文客服效果；类别、语言和材料来源变化后，需要重新测。</p>
+<p>第二，<strong>算上复核之后还省不省。</strong>如果便宜的判断造成大量返工，整体成本未必下降。判断服务与专用小模型、通用大模型之间，应比较完成同一任务的总成本和成功率。</p>
+<p>第三，<strong>软件是否真的需要大量局部判断。</strong>复杂任务可能仍离不开长时间推理；高频、重复、有清晰候选答案的后台流程，更容易发挥这种服务的价值。</p>
+<p>TypeSafe 尚未公开完整技术细节，其他团队也在探索类似接口。Jev 能形成多大优势，要继续看真实业务数据、长期稳定性，以及其他方案的进展。</p>
+<h2 id="part-9">结语：把一次判断做好，也是一种 AI 能力</h2>
+<p>一封邮件怎样分派，一段资料是否有用，一个操作是否需要复核，这些小选择很少出现在产品演示的主角位置，却会反复影响软件的运行。</p>
+<p>Jev 让人重新注意到它们的成本：一个复杂任务里，如果每个小判断都要等待，整项任务就慢；如果这些判断自信地出错，自动化规模越大，后续处理也可能越麻烦。</p>
+<p>因此，值得观察的结果很具体：它能否减少等待和费用，能否保持足够的判断质量，遇到材料不足或风险过高时，系统能否及时停下。</p>
+<div><p>Jev 的价值要用完整任务来衡量：判断更快、更便宜，同时让错误有机会被发现，让不确定的任务有地方交接。</p></div>
+</div><section class="us-sources" id="sources"><h2>补充阅读与一手出处</h2><p class="us-provenance">原文发布于 2026-10-05。文中的时间与产品状态以原稿为准。</p><ul class="us-refs"><li><a href="https://docs.typesafe.ai/models" target="_blank" rel="noopener noreferrer">TypeSafe · 模型与接口 ↗</a></li><li><a href="https://docs.typesafe.ai/introduction" target="_blank" rel="noopener noreferrer">TypeSafe · 使用说明 ↗</a></li><li><a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev" target="_blank" rel="noopener noreferrer">TypeSafe · Jev 与 System One 模型 ↗</a></li><li><a href="https://docs.typesafe.ai/confidence" target="_blank" rel="noopener noreferrer">TypeSafe · 置信度说明 ↗</a></li><li><a href="https://arxiv.org/abs/2609.26550" target="_blank" rel="noopener noreferrer">JEV-as-a-Judge · 选择与升级复核 ↗</a></li><li><a href="https://arxiv.org/abs/2609.26758" target="_blank" rel="noopener noreferrer">Type-Safe Is Not Error-Free · 选项名称与定义 ↗</a></li><li><a href="https://proceedings.mlr.press/v70/guo17a.html" target="_blank" rel="noopener noreferrer">Guo 等 · 神经网络置信度校准 ↗</a></li></ul></section><div class="us-links us-sharetools"><button hidden data-copy-url>复制文章链接</button><button hidden data-copy-citation>复制引用信息</button><a href="/editorial/">来源与更正</a><a href="#content">回到顶部 ↑</a></div></article><aside class="us-aside"><div><strong>本文目录</strong><a href="#part-1">一封邮件进来，Jev 怎样完成判断</a><a href="#part-2">答案格式正确，为什么还会判断错</a><a href="#part-3">从邮件分类，到软件里的连续判断</a><a href="#part-4">一次判断便宜了，软件会怎样变化</a><a href="#part-5">论文测出了什么：省钱、省时，也会自信地出错</a><a href="#part-6">哪些地方适合用，哪些事情还得换工具</a><a href="#part-7">真正上线时，怎样让判断受到约束</a><a href="#part-8">它的新意，最终要在整个系统里检验</a><a href="#part-9">结语：把一次判断做好，也是一种 AI 能力</a><a href="#sources">资料来源</a><a href="/zhitan/" class="us-asideaction">全部智谈文章</a></div></aside></div></div><section class="us-section us-pale"><div class="us-limit"><div class="us-titlebar"><h2>接着读</h2><a href="/zhitan/" class="us-more">返回增速智谈<svg class="us-arrow" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div><div class="us-cards"><a href="/security/email-agent-approval.html" class="us-route"><div><p class="us-kicker">AI 助手权限</p><h3>让 AI 起草邮件，为什么还要单独管“发送”？</h3><p>读邮件、起草和外发是不同权限。只做摘要的助手可用只读范围，确需外发时应由人核对收件人、正文与附件。</p></div><span class="us-more">阅读全文<svg class="us-arrow" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></a><a href="/zhitan/articles/vlm-receipt.html" class="us-route"><div><p class="us-kicker">企业 AI</p><h3>VLM 读对了小票总额，为什么还要找那一行字？</h3><p>同一个金额可能来自识别、计算或推断。让视觉语言模型给出原文位置，再核对折扣和付款字段，才能查清数字从哪来。</p></div><span class="us-more">阅读全文<svg class="us-arrow" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></a><a href="/zhitan/articles/fde-enterprise-ai-delivery.html" class="us-route"><div><p class="us-kicker">企业 AI</p><h3>FDE 越火，越说明 AI 还没准备好</h3><p>从工程师驻进客户现场开始，讨论企业 AI 的部署、反馈和软件交付成本。</p></div><span class="us-more">阅读全文<svg class="us-arrow" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></a></div></div></section>
+<section class="us-section us-invert" id="contact"><div class="us-limit"><div class="us-call"><div><h2>有一线材料，想和我们聊聊？</h2><p>欢迎提供公开产品页、论文、采访对象与可讨论的具体问题。</p></div><div class="us-btns"><a href="/contact/" class="us-btn">联系增速</a><a href="mailto:contact@speedup-ai.com?subject=%E5%A2%9E%E9%80%9F%E6%99%BA%E8%B0%88%20%C2%B7%20%E5%90%88%E4%BD%9C%E5%92%A8%E8%AF%A2" class="us-text">contact@speedup-ai.com</a></div></div></div></section>
+</main>
+<footer class="us-foot"><div class="us-limit"><div class="us-footcols"><div><b>增速科技</b><a href="/">公司首页</a><a href="/security/">企业安全服务</a><a href="/security/checklist/">网络安全自查</a><a href="/company.html">公司与品牌</a></div><div><b>增速智谈</b><a href="/zhitan/">机器人与企业 AI</a><a href="/robotnews/">机器人情报</a><a href="/reports/">研究报告</a><a href="/zhitan/services.html">媒体合作</a></div><div><b>增速商谈</b><a href="/utalk/">商业访谈与出海</a><a href="/utalk/podcast/">播客与嘉宾</a><a href="/utalk/articles/distributor-spare-parts.html">海外渠道</a><a href="/utalk/articles/scentsy-warehouse-integrator.html">仓储项目</a></div><div><b>公开资料</b><a href="/library/">内容索引</a><a href="/press/">品牌资料</a><a href="/editorial/">来源与更正</a><a href="/en/">English</a></div><div><b>联系与订阅</b><a href="/contact/">咨询与约访</a><a href="mailto:contact@speedup-ai.com">contact@speedup-ai.com</a><a href="https://www.linkedin.com/company/upspeed-branding/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="/feed.xml">RSS 订阅</a></div></div><div class="us-bottom"><span>© 2027 北京增速科技有限公司</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026024443号</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=11010802048887" target="_blank" rel="noopener noreferrer">京公网安备11010802048887号</a></div></div></footer>
+</body></html>

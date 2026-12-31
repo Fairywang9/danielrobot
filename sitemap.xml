@@ -1,32 +1,72 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version='1.0' encoding='UTF-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://upspeedtech.com/</loc>
-    <lastmod>2026-09-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/security/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/security/checklist/</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://upspeedtech.com/company.html</loc>
-    <lastmod>2026-09-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://upspeedtech.com/robotnews/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://upspeedtech.com/contact/</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://upspeedtech.com/robotnews/topic/humanoid/</loc>
+    <loc>https://upspeedtech.com/press/</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://upspeedtech.com/robotnews/topic/embodied-ai/</loc>
+    <loc>https://upspeedtech.com/en/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/library/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/editorial/</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://upspeedtech.com/zhitan/</loc>
-    <lastmod>2026-10-13</lastmod>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/zhitan/about.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/zhitan/services.html</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://upspeedtech.com/utalk/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/utalk/podcast/</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://upspeedtech.com/reports/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/reports/robot-research.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/reports/china-embodied-intelligence-world-model-2026.html</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://upspeedtech.com/reports/robot_hand_market.html</loc>
@@ -41,6 +81,16 @@
     <loc>https://upspeedtech.com/reports/kingkongtech_report.html</loc>
   </url>
   <url>
+    <loc>https://upspeedtech.com/robotnews/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/robotnews/topic/humanoid/</loc>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/robotnews/topic/embodied-ai/</loc>
+  </url>
+  <url>
     <loc>https://upspeedtech.com/zhitan/articles/world-model-01-what-is-a-world-model.html</loc>
     <lastmod>2026-09-21</lastmod>
   </url>
@@ -49,27 +99,15 @@
     <lastmod>2026-09-21</lastmod>
   </url>
   <url>
-    <loc>https://upspeedtech.com/zhitan/services.html</loc>
-    <lastmod>2026-09-21</lastmod>
-  </url>
-  <url>
-    <loc>https://upspeedtech.com/zhitan/about.html</loc>
-    <lastmod>2026-09-21</lastmod>
-  </url>
-  <url>
-    <loc>https://upspeedtech.com/reports/china-embodied-intelligence-world-model-2026.html</loc>
-    <lastmod>2026-09-21</lastmod>
+    <loc>https://upspeedtech.com/zhitan/articles/vla-vision-language-action.html</loc>
+    <lastmod>2026-10-13</lastmod>
   </url>
   <url>
     <loc>https://upspeedtech.com/zhitan/articles/jev-agent-decision-model.html</loc>
     <lastmod>2026-10-13</lastmod>
   </url>
   <url>
-    <loc>https://upspeedtech.com/zhitan/articles/vla-vision-language-action.html</loc>
-    <lastmod>2026-10-13</lastmod>
-  </url>
-  <url>
-    <loc>https://upspeedtech.com/zhitan/articles/atlas-new-hand-four-fingers.html</loc>
+    <loc>https://upspeedtech.com/zhitan/articles/fourier-rehab-humanoid.html</loc>
     <lastmod>2026-10-13</lastmod>
   </url>
   <url>
@@ -77,7 +115,79 @@
     <lastmod>2026-10-13</lastmod>
   </url>
   <url>
-    <loc>https://upspeedtech.com/zhitan/articles/fourier-rehab-humanoid.html</loc>
+    <loc>https://upspeedtech.com/zhitan/articles/atlas-new-hand-four-fingers.html</loc>
     <lastmod>2026-10-13</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/security/supplier-bank-change.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/security/knowledge-access.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/security/email-agent-approval.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/security/offboarding-access.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/security/backup-restore-rehearsal.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/zhitan/articles/robot-ownership-handover.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/zhitan/articles/rs04-rated-torque.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/zhitan/articles/inspire-hand-wrist.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/zhitan/articles/pudu-cleaning-revenue.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/zhitan/articles/vlm-receipt.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/zhitan/articles/wang-he-gamma-mobile-grasp.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/zhitan/articles/sim2real-joint-order.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/zhitan/articles/atlas-tool-bag-balance.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/zhitan/articles/praxis-1-action-head.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/zhitan/articles/industrial-exoskeleton-task.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/utalk/articles/scentsy-warehouse-integrator.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/utalk/articles/distributor-spare-parts.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://upspeedtech.com/utalk/articles/investor-and-adviser-questions.html</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
 </urlset>

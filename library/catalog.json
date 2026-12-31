@@ -1,0 +1,779 @@
+{
+  "publisher": "北京增速科技有限公司",
+  "site": "https://upspeedtech.com/",
+  "catalog": "https://upspeedtech.com/library/",
+  "feed": "https://upspeedtech.com/feed.xml",
+  "items": [
+    {
+      "url": "https://upspeedtech.com/",
+      "title": "增速科技｜企业网络安全与 AI 安全服务",
+      "brand": "增速科技",
+      "topic": "公司首页",
+      "description": "北京增速科技有限公司提供员工安全意识培训、飞书安全知识库建设与企业安全诊断，关注 AI 助手的权限管理，运营增速智谈和增速商谈。",
+      "type": "WebPage",
+      "modified": "2027-01-01"
+    },
+    {
+      "url": "https://upspeedtech.com/security/",
+      "title": "企业网络安全与 AI 安全服务",
+      "brand": "增速科技",
+      "topic": "安全服务",
+      "description": "增速科技提供安全意识培训、飞书安全知识库建设与授权范围内的安全诊断。查看交付示例、企业 AI 权限核对方法和自查表。",
+      "type": "CollectionPage",
+      "modified": "2027-01-01"
+    },
+    {
+      "url": "https://upspeedtech.com/security/checklist/",
+      "title": "企业网络安全自查表",
+      "brand": "增速科技",
+      "topic": "自查工具",
+      "description": "从一张订单、一份报价和一个离职账号开始，核对付款、账号、知识库、AI 外发与恢复准备。可打印或导出待办，无需上传企业数据。",
+      "type": "WebPage",
+      "modified": "2027-01-01"
+    },
+    {
+      "url": "https://upspeedtech.com/company.html",
+      "title": "北京增速科技有限公司与旗下品牌",
+      "brand": "增速科技",
+      "topic": "公司介绍",
+      "description": "增速科技（Upspeed Tech）是北京增速科技有限公司的企业安全品牌。公司运营科技媒体增速智谈 DanielRobot 和商业访谈品牌增速商谈 UTALK。",
+      "type": "AboutPage",
+      "modified": "2027-01-01"
+    },
+    {
+      "url": "https://upspeedtech.com/contact/",
+      "title": "安全咨询、媒体约访与商务合作",
+      "brand": "增速科技",
+      "topic": "联系合作",
+      "description": "企业网络安全咨询、机器人与企业 AI 报道、商业访谈和海外渠道研究的联系方法、所需信息与官方邮箱。",
+      "type": "ContactPage",
+      "modified": "2027-01-01"
+    },
+    {
+      "url": "https://upspeedtech.com/press/",
+      "title": "品牌资料与媒体下载",
+      "brand": "增速科技",
+      "topic": "品牌资料",
+      "description": "北京增速科技有限公司、增速智谈和增速商谈的中英文简介、官方标志、可转发 PDF、栏目入口与媒体联络方式。",
+      "type": "CollectionPage",
+      "modified": "2027-01-01"
+    },
+    {
+      "url": "https://upspeedtech.com/en/",
+      "title": "Upspeed Tech | Enterprise cybersecurity and AI security",
+      "brand": "增速科技",
+      "topic": "English",
+      "description": "Upspeed Tech provides cybersecurity training, security knowledge bases and risk reviews. Its media brands are DanielRobot and UTALK.",
+      "type": "AboutPage",
+      "modified": "2027-01-01"
+    },
+    {
+      "url": "https://upspeedtech.com/library/",
+      "title": "文章、播客与研究报告索引",
+      "brand": "增速科技",
+      "topic": "内容索引",
+      "description": "按品牌、主题和关键词查找增速科技的安全指南、增速智谈的机器人与企业 AI 文章、增速商谈的商业访谈、播客和出海研究。",
+      "type": "CollectionPage",
+      "modified": "2027-01-01"
+    },
+    {
+      "url": "https://upspeedtech.com/editorial/",
+      "title": "来源说明与更正方式",
+      "brand": "增速科技",
+      "topic": "编辑说明",
+      "description": "区分企业披露、论文条件、编辑推算和商业合作。了解增速科技、增速智谈、增速商谈怎样标注来源与更正历史材料。",
+      "type": "WebPage",
+      "modified": "2027-01-01"
+    },
+    {
+      "url": "https://upspeedtech.com/zhitan/",
+      "title": "增速智谈 DanielRobot｜机器人与企业 AI",
+      "brand": "增速智谈",
+      "topic": "科技媒体",
+      "description": "增速智谈是北京增速科技有限公司运营的科技媒体，关注机器人与企业 AI。阅读技术解读、人物故事、公司拆解、选型与研究报告。",
+      "type": "CollectionPage",
+      "modified": "2027-01-01"
+    },
+    {
+      "url": "https://upspeedtech.com/zhitan/about.html",
+      "title": "关于增速智谈 DanielRobot",
+      "brand": "增速智谈",
+      "topic": "栏目介绍",
+      "description": "了解增速智谈关注的机器人与企业 AI 议题、代表作品、研究来源和编辑联系方式。运营主体为北京增速科技有限公司。",
+      "type": "AboutPage",
+      "modified": "2027-01-01"
+    },
+    {
+      "url": "https://upspeedtech.com/zhitan/services.html",
+      "title": "机器人与企业 AI 媒体合作",
+      "brand": "增速智谈",
+      "topic": "媒体合作",
+      "description": "增速智谈提供人物访谈、企业报道、实景视频、媒体发布、专题研究与活动合作。查看合作前需要确认的素材范围和交付方式。",
+      "type": "WebPage",
+      "modified": "2027-01-01"
+    },
+    {
+      "url": "https://upspeedtech.com/utalk/",
+      "title": "增速商谈 UTALK｜商业访谈与企业出海",
+      "brand": "增速商谈",
+      "topic": "商业访谈",
+      "description": "增速商谈是北京增速科技有限公司运营的商业访谈品牌。阅读创业者、投资人对谈与企业出海研究，回听播客，查找中马和非洲市场活动记录。",
+      "type": "CollectionPage",
+      "modified": "2027-01-01"
+    },
+    {
+      "url": "https://upspeedtech.com/utalk/podcast/",
+      "title": "增速商谈播客与嘉宾索引",
+      "brand": "增速商谈",
+      "topic": "播客选听",
+      "description": "从创业团队分工、品牌营销、融资顾问到早期投资，按嘉宾和时间点回听增速商谈 UTALK 的小宇宙节目。",
+      "type": "CollectionPage",
+      "modified": "2027-01-01"
+    },
+    {
+      "url": "https://upspeedtech.com/reports/",
+      "title": "机器人研究报告与采购资料",
+      "brand": "增速智谈",
+      "topic": "研究报告",
+      "description": "查找增速智谈的关节模组选型与美国仓储机器人研究、公开报告、历史图表和世界模型研究提纲，按阅读用途区分资料。",
+      "type": "CollectionPage",
+      "modified": "2027-01-01"
+    },
+    {
+      "url": "https://upspeedtech.com/reports/robot-research.html",
+      "title": "关节模组选型与美国仓储机器人研究资料",
+      "brand": "增速智谈",
+      "topic": "研究产品",
+      "description": "试读机器人关节模组选型报告，查看采购工作簿、美国仓储机器人集成商项目与定制检索示例。价格与咨询方式以资料页为准。",
+      "type": "CollectionPage",
+      "modified": "2026-12-27"
+    },
+    {
+      "url": "https://upspeedtech.com/reports/china-embodied-intelligence-world-model-2026.html",
+      "title": "中国具身智能与世界模型产业观察 2026",
+      "brand": "增速智谈",
+      "topic": "研究提纲",
+      "description": "增速智谈的具身智能与世界模型研究提纲。查看问题范围、技术路线、资料入口和后续研究联系方法。",
+      "type": "WebPage",
+      "modified": "2027-01-01"
+    },
+    {
+      "url": "https://upspeedtech.com/reports/robot_hand_market.html",
+      "title": "全球灵巧手技术与市场研究",
+      "brand": "增速智谈",
+      "topic": "历史报告",
+      "description": "增速智谈历史图表资料，涵盖连杆与腱绳传动、主流结构、应用及历史市场预测。保留原统计口径与年份，引用时请核对原始披露。",
+      "type": "Article"
+    },
+    {
+      "url": "https://upspeedtech.com/reports/robot_engineering_report.html",
+      "title": "机器人动力关节技术与市场研究",
+      "brand": "增速智谈",
+      "topic": "历史报告",
+      "description": "增速智谈历史图表资料，涵盖驱动技术、传感器、减速器、性能指标和应用场景。保留原统计口径与年份，引用时请核对原始披露。",
+      "type": "Article"
+    },
+    {
+      "url": "https://upspeedtech.com/reports/robot_market_summary.html",
+      "title": "中国机器人产业及商业化模式洞察",
+      "brand": "增速智谈",
+      "topic": "历史报告",
+      "description": "增速智谈历史图表资料，涵盖产业链、工业与服务机器人、商业模式和历史市场规模。保留原统计口径与年份，引用时请核对原始披露。",
+      "type": "Article"
+    },
+    {
+      "url": "https://upspeedtech.com/reports/kingkongtech_report.html",
+      "title": "江苏金刚科技行业与企业研究",
+      "brand": "增速智谈",
+      "topic": "历史报告",
+      "description": "增速智谈历史图表资料，涵盖文旅设备、互动体验与企业业务的历史整理。保留原统计口径与年份，引用时请核对原始披露。",
+      "type": "Article"
+    },
+    {
+      "url": "https://upspeedtech.com/robotnews/",
+      "title": "机器人行业资讯与产业动态",
+      "brand": "增速智谈",
+      "topic": "产业资讯",
+      "description": "按日期查找机器人公司公告、技术进展和产业动态。保留原始来源和分期导读。",
+      "type": "CollectionPage",
+      "published": "2026-09-29",
+      "modified": "2026-12-14"
+    },
+    {
+      "url": "https://upspeedtech.com/robotnews/topic/humanoid/",
+      "title": "人形机器人行业动态与产品进展",
+      "brand": "增速智谈",
+      "topic": "产业资讯",
+      "description": "增速机器人情报的人形机器人专题，收录产品迭代、开发平台与应用动态。",
+      "type": "CollectionPage"
+    },
+    {
+      "url": "https://upspeedtech.com/robotnews/topic/embodied-ai/",
+      "title": "具身智能与 VLA 模型研究进展",
+      "brand": "增速智谈",
+      "topic": "产业资讯",
+      "description": "增速机器人情报的具身智能专题，收录 VLA、机器人学习与开源开发平台资料。",
+      "type": "CollectionPage"
+    },
+    {
+      "url": "https://upspeedtech.com/zhitan/articles/world-model-01-what-is-a-world-model.html",
+      "title": "李飞飞一直在说的“世界模型”，到底是什么？",
+      "brand": "增速智谈",
+      "topic": "世界模型",
+      "description": "模型怎样在杯子被遮住后更新对它的判断，又怎样在伸手前比较不同动作的结果？",
+      "type": "Article",
+      "published": "2026-09-21",
+      "modified": "2026-09-21",
+      "references": [
+        {
+          "title": "PlaNet · 从像素学习潜在动态",
+          "url": "https://arxiv.org/abs/1811.04551"
+        },
+        {
+          "title": "Dreamer · 在想象中学习动作",
+          "url": "https://arxiv.org/abs/1912.01603"
+        }
+      ]
+    },
+    {
+      "url": "https://upspeedtech.com/zhitan/articles/fei-fei-li-imagenet-to-world-model.html",
+      "title": "从 ImageNet 到世界模型：李飞飞的两次豪赌",
+      "brand": "增速智谈",
+      "topic": "人物",
+      "description": "从 ImageNet 的图片标注到 World Labs 的空间智能研究，回看李飞飞两次选择研究问题的方式。",
+      "type": "Article",
+      "published": "2026-09-21",
+      "modified": "2026-09-21",
+      "references": [
+        {
+          "title": "斯坦福大学 · 李飞飞",
+          "url": "https://profiles.stanford.edu/fei-fei-li"
+        },
+        {
+          "title": "World Labs · 研究动态",
+          "url": "https://worldlabs.ai/"
+        }
+      ]
+    },
+    {
+      "url": "https://upspeedtech.com/zhitan/articles/vla-vision-language-action.html",
+      "title": "【增速·科普】从一句话到机械臂动作，VLA 中间做了什么",
+      "brand": "增速智谈",
+      "topic": "视觉语言动作模型",
+      "description": "从一条口头指令进入机械臂动作的过程，看 VLA 怎样表示动作、使用数据、适应新场景。",
+      "type": "Article",
+      "published": "2026-10-05",
+      "modified": "2026-10-13",
+      "references": [
+        {
+          "title": "Google DeepMind · RT-2 论文",
+          "url": "https://arxiv.org/abs/2307.15818"
+        },
+        {
+          "title": "Google DeepMind · 视觉、语言与机器人动作",
+          "url": "https://deepmind.google/blog/rt-2-new-model-translates-vision-and-language-into-action/"
+        },
+        {
+          "title": "Google Robotics · RT-1",
+          "url": "https://robotics-transformer1.github.io/"
+        },
+        {
+          "title": "Open X-Embodiment · 数据与 RT-X",
+          "url": "https://robotics-transformer-x.github.io/"
+        },
+        {
+          "title": "Octo · 通用机器人策略",
+          "url": "https://octo-models.github.io/"
+        },
+        {
+          "title": "OpenVLA · 模型、代码与论文",
+          "url": "https://openvla.github.io/"
+        },
+        {
+          "title": "Physical Intelligence · π₀ 技术论文",
+          "url": "https://www.physicalintelligence.company/download/pi0.pdf"
+        }
+      ]
+    },
+    {
+      "url": "https://upspeedtech.com/zhitan/articles/jev-agent-decision-model.html",
+      "title": "【增速·科普】Jev 到底新在哪：从分类器到 Agent 决策层",
+      "brand": "增速智谈",
+      "topic": "企业 AI",
+      "description": "一条客户投诉先分给谁？从 Jev 的分类、选择和评分接口理解 AI 助手里的高频判断。",
+      "type": "Article",
+      "published": "2026-10-05",
+      "modified": "2026-10-13",
+      "references": [
+        {
+          "title": "TypeSafe · 模型与接口",
+          "url": "https://docs.typesafe.ai/models"
+        },
+        {
+          "title": "TypeSafe · 使用说明",
+          "url": "https://docs.typesafe.ai/introduction"
+        },
+        {
+          "title": "TypeSafe · Jev 与 System One 模型",
+          "url": "https://typesafe.ai/blog/introducing-system-one-models-and-jev"
+        },
+        {
+          "title": "TypeSafe · 置信度说明",
+          "url": "https://docs.typesafe.ai/confidence"
+        },
+        {
+          "title": "JEV-as-a-Judge · 选择与升级复核",
+          "url": "https://arxiv.org/abs/2609.26550"
+        },
+        {
+          "title": "Type-Safe Is Not Error-Free · 选项名称与定义",
+          "url": "https://arxiv.org/abs/2609.26758"
+        },
+        {
+          "title": "Guo 等 · 神经网络置信度校准",
+          "url": "https://proceedings.mlr.press/v70/guo17a.html"
+        }
+      ]
+    },
+    {
+      "url": "https://upspeedtech.com/zhitan/articles/fourier-rehab-humanoid.html",
+      "title": "【增速·拆解】傅利叶机器人：康复业务能把人形机器人带多远",
+      "brand": "增速智谈",
+      "topic": "机器人商业化",
+      "description": "从康复设备业务出发，看傅利叶向人形机器人延伸时可以复用什么，还要解决什么。",
+      "type": "Article",
+      "published": "2026-10-13",
+      "modified": "2026-10-13",
+      "references": [
+        {
+          "title": "傅利叶 · 公司与产品",
+          "url": "https://www.fftai.com/"
+        },
+        {
+          "title": "傅利叶 · GR-2 产品介绍",
+          "url": "https://www.fftai.com/products-gr2.html"
+        }
+      ]
+    },
+    {
+      "url": "https://upspeedtech.com/zhitan/articles/fde-enterprise-ai-delivery.html",
+      "title": "【增速·观察】FDE 越火，越说明 AI 还没准备好",
+      "brand": "增速智谈",
+      "topic": "企业 AI",
+      "description": "从工程师驻进客户现场开始，讨论企业 AI 的部署、反馈和软件交付成本。",
+      "type": "Article",
+      "published": "2026-10-13",
+      "modified": "2026-10-13",
+      "references": [
+        {
+          "title": "Palantir · 平台架构",
+          "url": "https://www.palantir.com/docs/foundry/architecture-center/platforms"
+        },
+        {
+          "title": "Palantir · AI FDE",
+          "url": "https://www.palantir.com/docs/foundry/ai-fde/overview/"
+        }
+      ]
+    },
+    {
+      "url": "https://upspeedtech.com/zhitan/articles/atlas-new-hand-four-fingers.html",
+      "title": "【增速·时事】波士顿动力Atlas：换了新手，却没给它加小指？",
+      "brand": "增速智谈",
+      "topic": "灵巧手",
+      "description": "四根手指、13 个自由度。波士顿动力怎样在灵巧操作、工具握持和机械复杂度之间选择？",
+      "type": "Article",
+      "published": "2026-10-13",
+      "modified": "2026-10-13",
+      "references": [
+        {
+          "title": "Boston Dynamics · Atlas 四指设计与第五指的取舍",
+          "url": "https://bostondynamics.com/blog/robot-hands-for-modern-ai-and-real-work/"
+        },
+        {
+          "title": "Boston Dynamics · 训练与操作任务",
+          "url": "https://bostondynamics.com/blog/training-a-humanoid-robot-for-hard-work/"
+        }
+      ]
+    },
+    {
+      "url": "https://upspeedtech.com/security/supplier-bank-change.html",
+      "title": "供应商发邮件改收款账号，电话该打给谁？",
+      "brand": "增速科技",
+      "topic": "员工安全培训",
+      "description": "付款前先暂停变更，用合同或原供应商档案里已经核实的电话回拨。即使发件人和邮件往来都熟悉，也要独立确认。",
+      "type": "Article",
+      "published": "2027-01-01",
+      "modified": "2027-01-01",
+      "references": [
+        {
+          "title": "FBI · 商业邮件诈骗与付款核验",
+          "url": "https://www.fbi.gov/how-we-can-help-you/scams-and-safety/common-frauds-and-scams/business-email-compromise"
+        },
+        {
+          "title": "IC3 · 变更账号的第二渠道核验",
+          "url": "https://www.ic3.gov/CrimeInfo/BEC"
+        },
+        {
+          "title": "FTC · 识别可疑邮件与可信联系方式",
+          "url": "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams"
+        }
+      ]
+    },
+    {
+      "url": "https://upspeedtech.com/security/knowledge-access.html",
+      "title": "员工打不开的合同，AI 知识库能回答吗？",
+      "brand": "增速科技",
+      "topic": "企业 AI 安全",
+      "description": "知识库应沿用提问者的访问权限。用一份虚构报价、两个测试身份和一次撤权，检查原文、检索片段与答案是否一致。",
+      "type": "Article",
+      "published": "2027-01-01",
+      "modified": "2027-01-01",
+      "references": [
+        {
+          "title": "OWASP LLM08 · 向量检索与访问控制",
+          "url": "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/"
+        },
+        {
+          "title": "OWASP LLM02 · 敏感信息披露",
+          "url": "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/"
+        },
+        {
+          "title": "NIST CSF 2.0 · PR.AA-05",
+          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
+        }
+      ]
+    },
+    {
+      "url": "https://upspeedtech.com/security/email-agent-approval.html",
+      "title": "让 AI 起草邮件，为什么还要单独管“发送”？",
+      "brand": "增速科技",
+      "topic": "AI 助手权限",
+      "description": "读邮件、起草和外发是不同权限。只做摘要的助手可用只读范围，确需外发时应由人核对收件人、正文与附件。",
+      "type": "Article",
+      "published": "2027-01-01",
+      "modified": "2027-01-01",
+      "references": [
+        {
+          "title": "OWASP LLM06 · 过度代理",
+          "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+        },
+        {
+          "title": "NIST CSF 2.0 · 权限管理",
+          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
+        }
+      ]
+    },
+    {
+      "url": "https://upspeedtech.com/security/offboarding-access.html",
+      "title": "离职账号停了，谁还在打开共享文件？",
+      "brand": "增速科技",
+      "topic": "离职与转岗",
+      "description": "账号、共享链接和自动化任务需要分别交接。用一份文件追踪它的访问入口、负责人和到期时间，才能复核撤权是否完整。",
+      "type": "Article",
+      "published": "2027-01-01",
+      "modified": "2027-01-01",
+      "references": [
+        {
+          "title": "NIST CSF 2.0 · 身份与凭据",
+          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
+        },
+        {
+          "title": "OWASP · 授权上下文与最小权限",
+          "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+        }
+      ]
+    },
+    {
+      "url": "https://upspeedtech.com/security/backup-restore-rehearsal.html",
+      "title": "备份显示成功，订单能恢复到哪一笔？",
+      "brand": "增速科技",
+      "topic": "业务恢复",
+      "description": "恢复演练要核实数据时间点、业务可用性与实际耗时。用隔离环境里的一张测试订单，对照明细、附件和权限。",
+      "type": "Article",
+      "published": "2027-01-01",
+      "modified": "2027-01-01",
+      "references": [
+        {
+          "title": "NIST CSF 2.0 · 数据保护与恢复",
+          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
+        }
+      ]
+    },
+    {
+      "url": "https://upspeedtech.com/zhitan/articles/robot-ownership-handover.html",
+      "title": "交还了机器人，旧账号还能看见它吗？",
+      "brand": "增速智谈",
+      "topic": "机器人安全",
+      "description": "交接一台联网机器人，要分别查设备、云端成员和远程服务授权。验收记录应写明旧权限何时失效、新负责人能管什么。",
+      "type": "Article",
+      "published": "2027-01-01",
+      "modified": "2027-01-01",
+      "references": [
+        {
+          "title": "NIST · 设备身份",
+          "url": "https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/technical/identity/"
+        },
+        {
+          "title": "NIST · 逻辑访问管理",
+          "url": "https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/technical/logical/"
+        },
+        {
+          "title": "NIST · 设备配置",
+          "url": "https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/technical/configuration/"
+        }
+      ]
+    },
+    {
+      "url": "https://upspeedtech.com/zhitan/articles/rs04-rated-torque.html",
+      "title": "同一款关节，换块散热板就少了 5 N·m？",
+      "brand": "增速智谈",
+      "topic": "关节模组选型",
+      "description": "RobStride RS04 在 50 rpm 下列出两档额定扭矩。看清散热条件，才能把规格表里的数字写进选型单。",
+      "type": "Article",
+      "published": "2027-01-01",
+      "modified": "2027-01-01",
+      "references": [
+        {
+          "title": "RobStride · 关节模组规格表与脚注 ¹",
+          "url": "https://github.com/RobStride/Product_Information"
+        }
+      ]
+    },
+    {
+      "url": "https://upspeedtech.com/zhitan/articles/inspire-hand-wrist.html",
+      "title": "两只灵巧手都写着 12 个关节，多出来的两个自由度在哪？",
+      "brand": "增速智谈",
+      "topic": "灵巧手",
+      "description": "因时 RH56BFX 与带腕版本在同一张表里列出 6 和 6+2。先看腕部是否计入，再比手指能做什么。",
+      "type": "Article",
+      "published": "2027-01-01",
+      "modified": "2027-01-01",
+      "references": [
+        {
+          "title": "因时机器人 · RH56BFX 选型参数",
+          "url": "https://en.inspire-robots.com/product/rh56bfx/"
+        },
+        {
+          "title": "因时机器人 · 公司与产品方向",
+          "url": "https://en.inspire-robots.com/about-us/"
+        }
+      ]
+    },
+    {
+      "url": "https://upspeedtech.com/zhitan/articles/pudu-cleaning-revenue.html",
+      "title": "普渡清洁业务收入超七成，能算出卖了多少台吗？",
+      "brand": "增速智谈",
+      "topic": "机器人商业化",
+      "description": "普渡披露，2025 年商用清洁业务占公司总收入超过七成。这个比例能说明业务结构，不能单独解释配送收入的变化。",
+      "type": "Article",
+      "published": "2027-01-01",
+      "modified": "2027-01-01",
+      "references": [
+        {
+          "title": "普渡机器人 · 2026 年 3 月 5 日清洁业务回顾",
+          "url": "https://www.pudurobotics.com/en/news/pudu-commercial-cleaning-robots-70-percent-revenue-growth-engine"
+        },
+        {
+          "title": "普渡 · CC1 Pro 功能说明",
+          "url": "https://www.pudurobotics.com/en/products/cc1-pro"
+        },
+        {
+          "title": "普渡 · BellaBot Pro 配送机器人",
+          "url": "https://www.pudurobotics.com/en/products/bellabotpro"
+        }
+      ]
+    },
+    {
+      "url": "https://upspeedtech.com/zhitan/articles/vlm-receipt.html",
+      "title": "VLM 读对了小票总额，为什么还要找那一行字？",
+      "brand": "增速智谈",
+      "topic": "企业 AI",
+      "description": "同一个金额可能来自识别、计算或推断。让视觉语言模型给出原文位置，再核对折扣和付款字段，才能查清数字从哪来。",
+      "type": "Article",
+      "published": "2027-01-01",
+      "modified": "2027-01-01",
+      "references": [
+        {
+          "title": "LLaVA · Visual Instruction Tuning",
+          "url": "https://llava-vl.github.io/"
+        },
+        {
+          "title": "Qwen 团队 · Qwen2.5-VL",
+          "url": "https://qwenlm.github.io/blog/qwen2.5-vl/"
+        }
+      ]
+    },
+    {
+      "url": "https://upspeedtech.com/zhitan/articles/wang-he-gamma-mobile-grasp.html",
+      "title": "看见杯子，机器人该把底盘停在哪儿？",
+      "brand": "增速智谈",
+      "topic": "机器人研究",
+      "description": "从北京大学王鹤课题组的 GAMMA 研究，理解抓取姿态怎样参与移动机器人的下一步决定。",
+      "type": "Article",
+      "published": "2027-01-01",
+      "modified": "2027-01-01",
+      "references": [
+        {
+          "title": "北大前沿计算研究中心 · 王鹤课题组解读 GAMMA",
+          "url": "https://cfcs.pku.edu.cn/news/42cfcs242051.htm"
+        },
+        {
+          "title": "北京大学计算机学院 · 王鹤",
+          "url": "https://cs.pku.edu.cn/info/1083/1707.htm"
+        }
+      ]
+    },
+    {
+      "url": "https://upspeedtech.com/zhitan/articles/sim2real-joint-order.html",
+      "title": "仿真里练会了走路，换个关节顺序会怎样？",
+      "brand": "增速智谈",
+      "topic": "仿真到真机",
+      "description": "同样长度的动作指令可以有不同含义。AGILE 和 Isaac Lab 的资料给出了核对关节名称、缩放关系与时间步的方法。",
+      "type": "Article",
+      "published": "2027-01-01",
+      "modified": "2027-01-01",
+      "references": [
+        {
+          "title": "Isaac Lab 2.3 · IO Descriptors 101",
+          "url": "https://isaac-sim.github.io/IsaacLab/v2.3.0/source/policy_deployment/01_io_descriptors/io_descriptors_101.html"
+        },
+        {
+          "title": "AGILE · Evaluation",
+          "url": "https://nvidia-isaac.github.io/WBC-AGILE/evaluation.html"
+        },
+        {
+          "title": "AGILE · 工程经验",
+          "url": "https://github.com/nvidia-isaac/WBC-AGILE/blob/main/LESSONS_LEARNED.md"
+        },
+        {
+          "title": "AGILE · 论文摘要",
+          "url": "https://arxiv.org/abs/2603.20147"
+        }
+      ]
+    },
+    {
+      "url": "https://upspeedtech.com/zhitan/articles/atlas-tool-bag-balance.html",
+      "title": "Atlas 拎着工具包起跳，腿为什么要管手里的重量？",
+      "brand": "增速智谈",
+      "topic": "全身控制",
+      "description": "波士顿动力公开过 Atlas 带物运动的控制方法。工具包的位置会改变整机动量，机械臂的运动范围也会限制包的轨迹。",
+      "type": "Article",
+      "published": "2027-01-01",
+      "modified": "2027-01-01",
+      "references": [
+        {
+          "title": "Boston Dynamics · Picking Up Momentum",
+          "url": "https://bostondynamics.com/blog/picking-up-momentum/"
+        }
+      ]
+    },
+    {
+      "url": "https://upspeedtech.com/zhitan/articles/praxis-1-action-head.html",
+      "title": "下载了 Praxis-1，为什么还要选机械臂版本？",
+      "brand": "增速智谈",
+      "topic": "机器人模型",
+      "description": "Runway 把基础模型和适配具体机械臂的模型分开提供。两个模型卡里最值得对照的是动作输出和相机视角。",
+      "type": "Article",
+      "published": "2027-01-01",
+      "modified": "2027-01-01",
+      "references": [
+        {
+          "title": "Runway · Praxis-1 基础权重",
+          "url": "https://huggingface.co/runwayml/praxis-1-base"
+        },
+        {
+          "title": "Runway · SO-101 模型卡",
+          "url": "https://huggingface.co/runwayml/praxis-1-so101"
+        },
+        {
+          "title": "Runway · Praxis-1 研究入口",
+          "url": "https://runway.com/research/introducing-praxis-1"
+        }
+      ]
+    },
+    {
+      "url": "https://upspeedtech.com/zhitan/articles/industrial-exoskeleton-task.html",
+      "title": "不用电的外骨骼，托住的是哪一段动作？",
+      "brand": "增速智谈",
+      "topic": "工业外骨骼",
+      "description": "工业外骨骼既可按肩臂、背部、腿部等任务分类，也可按动力来源区分。选型时先把工位上的完整动作拆开。",
+      "type": "Article",
+      "published": "2027-01-01",
+      "modified": "2027-01-01",
+      "references": [
+        {
+          "title": "NIOSH · 工业外骨骼分类与风险",
+          "url": "https://www.cdc.gov/niosh/bulletin/2020/industrial-exoskeletons.html"
+        },
+        {
+          "title": "Stanford · 个性化步行辅助研究",
+          "url": "https://news.stanford.edu/stories/2022/10/exoskeleton-makes-walking-faster-less-tiring"
+        }
+      ]
+    },
+    {
+      "url": "https://upspeedtech.com/utalk/articles/scentsy-warehouse-integrator.html",
+      "title": "美国仓库装了 100 台机器人，供应商该找谁谈？",
+      "brand": "增速商谈",
+      "topic": "企业出海",
+      "description": "从 Scentsy 履约中心的公开改造记录，分清使用方、集成商和子系统。输送设备供应商真正要确认的是接口和责任。",
+      "type": "Article",
+      "published": "2027-01-01",
+      "modified": "2027-01-01",
+      "references": [
+        {
+          "title": "Dematic · Scentsy 履约中心改造公告",
+          "url": "https://www.dematic.com/en-gb/newsroom/press-releases/2025/dematic-enhances-scentsy-fulfillment-center-with-autostore-and-warehouse-execution-software/"
+        },
+        {
+          "title": "Exotec · Oxford Industries 选型公告",
+          "url": "https://www.exotec.com/news/exotec-announces-partnership-with-oxford-industries-to-implement-next-generation-skypod-system-in-new-multi-brand-distribution-center/"
+        }
+      ]
+    },
+    {
+      "url": "https://upspeedtech.com/utalk/articles/distributor-spare-parts.html",
+      "title": "海外经销商说“能做售后”，先问备件放在哪儿",
+      "brand": "增速商谈",
+      "topic": "海外渠道",
+      "description": "用一张模拟维修单核对经销商的库存、技术人员和费用边界。第一次谈渠道，就可以把最容易遗漏的等待时间列出来。",
+      "type": "Article",
+      "published": "2027-01-01",
+      "modified": "2027-01-01",
+      "references": [
+        {
+          "title": "美国国际贸易管理局 · 选择海外代理商",
+          "url": "https://www.trade.gov/choosing-foreign-representative"
+        },
+        {
+          "title": "美国国际贸易管理局 · 评估出口产品与服务",
+          "url": "https://www.trade.gov/how-analyze-product-or-services-export-potential"
+        },
+        {
+          "title": "NIST · 设备访问管理",
+          "url": "https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/technical/logical/"
+        }
+      ]
+    },
+    {
+      "url": "https://upspeedtech.com/utalk/articles/investor-and-adviser-questions.html",
+      "title": "见投资人和见融资顾问，第一份材料有何不同？",
+      "brand": "增速商谈",
+      "topic": "访谈选听",
+      "description": "对照增速商谈与杨鸥、王甜的两期节目，把同一家企业的两份会前材料分别写给投资机构与融资顾问。",
+      "type": "Article",
+      "published": "2027-01-01",
+      "modified": "2027-01-01",
+      "references": [
+        {
+          "title": "增速商谈对话杨鸥 · 21:39",
+          "url": "https://www.xiaoyuzhoufm.com/episode/651c18c219dde7bf6af0ba7c"
+        },
+        {
+          "title": "增速商谈对话王甜 · 17:39",
+          "url": "https://www.xiaoyuzhoufm.com/episode/65505226c9e7cfe025882529"
+        }
+      ]
+    }
+  ]
+}
